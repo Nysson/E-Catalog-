@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "siteName": "Stroy Dom",
+    "tagline": "Keramik plitka va kafel katalogi",
+    "home": {
+      "title": "Stroy Dom — Toshkentda keramik plitka va kafel katalogi",
+      "description": "Ispaniya, Xitoy va Oʻzbekiston plitkalari. 500+ pozitsiya, narxlar, ombordagi qoldiq va bepul m² kalkulyatori. Doʻkonga kelishdan oldin kerakli plitkangizni tanlang."
+    }
+  },
+  "common": {
+    "search": "Qidirish",
+    "searchPlaceholder": "Plitka, kolleksiya yoki kod boʻyicha qidiring",
+    "loading": "Yuklanmoqda",
+    "more": "Batafsil",
+    "all": "Hammasi",
+    "close": "Yopish",
+    "back": "Orqaga",
+    "sqm": "m²",
+    "sum": "soʻm",
+    "perSqm": "m² uchun",
+    "perBox": "quti uchun",
+    "priceOnRequest": "Narxni soʻrang",
+    "callUs": "Qoʻngʻiroq qiling",
+    "leaveRequest": "Ariza qoldirish",
+    "copy": "Nusxalash",
+    "copied": "Nusxalandi",
+    "languageSwitcher": "Tilni tanlash",
+    "skipToContent": "Asosiy kontentga oʻtish"
+  },
+  "nav": {
+    "catalog": "Katalog",
+    "collections": "Kolleksiyalar",
+    "brands": "Brendlar",
+    "calculator": "Kalkulyator",
+    "stores": "Doʻkonlar",
+    "contacts": "Aloqa",
+    "search": "Qidiruv",
+    "menu": "Menyu"
+  },
+  "rooms": {
+    "hammom": "Hammom",
+    "oshxona": "Oshxona",
+    "zal": "Zal",
+    "yotoqxona": "Yotoqxona",
+    "tashqi": "Tashqi maydon",
+    "fasad": "Fasad"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Stroy Dom — 2011-yildan beri",
+      "title": "Qaysi plitkani qidiryapsiz?",
+      "subtitle": "500+ pozitsiya, 6 brend, ikkita doʻkon. Assortimentni oldindan koʻring, hisoblang va bizga aniq kod bilan keling.",
+      "searchCta": "Katalogni koʻrish",
+      "quickLinks": "Tez havolalar"
+    },
+    "rooms": {
+      "title": "Xona boʻyicha tanlang",
+      "subtitle": "Har bir xona uchun mos texnik xususiyatdagi plitkalar"
+    },
+    "collections": {
+      "title": "Ommabop kolleksiyalar",
+      "subtitle": "Pol, devor va dekor bir seriyada — rangi va oʻlchami mos keladi",
+      "all": "Barcha kolleksiyalar"
+    },
+    "new": {
+      "title": "Yangi kelganlar",
+      "subtitle": "Omborga soʻnggi tushgan pozitsiyalar"
+    },
+    "calculator": {
+      "title": "Xonangizga qancha plitka kerak?",
+      "subtitle": "30 soniyada hisoblang: kerakli m², quti soni, zaxira va taxminiy narx.",
+      "cta": "Hisoblashni boshlash"
+    },
+    "brands": {
+      "title": "Brendlar",
+      "subtitle": "Ispaniya, Italiya, Xitoy va Oʻzbekiston zavodlari"
+    },
+    "stores": {
+      "title": "Doʻkonlarimiz",
+      "subtitle": "Kelib koʻring — namunalar zalimizda plitka yotqizilgan holda koʻrsatilgan"
+    },
+    "why": {
+      "title": "Nega Stroy Dom",
+      "assortment": {
+        "title": "500+ pozitsiya",
+        "text": "Byudjet variantdan premium keramogranitgacha — bitta zalda."
+      },
+      "experience": {
+        "title": "10 yildan ortiq tajriba",
+        "text": "Qaysi plitka qaysi xonaga mosligini toʻgʻri maslahat beramiz."
+      },
+      "warranty": {
+        "title": "Kafolat va almashtirish",
+        "text": "Zavod nuqsoni boʻlsa — ortiqcha savolsiz almashtiramiz."
+      },
+      "delivery": {
+        "title": "Yetkazib berish",
+        "text": "Toshkent boʻylab va viloyatlarga — oʻz transportimiz bilan."
+      }
+    }
+  },
+  "footer": {
+    "about": "Stroy Dom — Toshkentdagi keramik plitka va kafel savdo markazi. Katalog namoyish uchun; xarid doʻkonda amalga oshiriladi.",
+    "sections": "Boʻlimlar",
+    "contacts": "Aloqa",
+    "rights": "Barcha huquqlar himoyalangan.",
+    "workHours": "Ish vaqti"
+  },
+  "errors": {
+    "notFoundTitle": "Sahifa topilmadi",
+    "notFoundText": "Bu manzilda sahifa yoʻq. Katalogdan davom eting.",
+    "genericTitle": "Nimadir xato ketdi",
+    "genericText": "Sahifani qayta yuklab koʻring yoki katalogga qayting.",
+    "retry": "Qayta urinish",
+    "toCatalog": "Katalogga oʻtish"
+  }
+}

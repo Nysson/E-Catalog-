@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "siteName": "Stroy Dom",
+    "tagline": "Ceramic tile catalogue",
+    "home": {
+      "title": "Stroy Dom — ceramic tile catalogue in Tashkent",
+      "description": "Tiles from Spain, China and Uzbekistan. 500+ items, prices, live stock and a free m² calculator. Pick your tile before you visit the showroom."
+    }
+  },
+  "common": {
+    "search": "Search",
+    "searchPlaceholder": "Tile, collection or SKU",
+    "loading": "Loading",
+    "more": "Details",
+    "all": "All",
+    "close": "Close",
+    "back": "Back",
+    "sqm": "m²",
+    "sum": "UZS",
+    "perSqm": "per m²",
+    "perBox": "per box",
+    "priceOnRequest": "Price on request",
+    "callUs": "Call us",
+    "leaveRequest": "Request a call",
+    "copy": "Copy",
+    "copied": "Copied",
+    "languageSwitcher": "Select language",
+    "skipToContent": "Skip to main content"
+  },
+  "nav": {
+    "catalog": "Catalogue",
+    "collections": "Collections",
+    "brands": "Brands",
+    "calculator": "Calculator",
+    "stores": "Stores",
+    "contacts": "Contacts",
+    "search": "Search",
+    "menu": "Menu"
+  },
+  "rooms": {
+    "hammom": "Bathroom",
+    "oshxona": "Kitchen",
+    "zal": "Living room",
+    "yotoqxona": "Bedroom",
+    "tashqi": "Outdoor",
+    "fasad": "Facade"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Stroy Dom — since 2011",
+      "title": "Which tile are you looking for?",
+      "subtitle": "500+ items, 6 brands, two showrooms. Browse the range in advance, calculate what you need and come in with the exact SKU.",
+      "searchCta": "Browse the catalogue",
+      "quickLinks": "Quick links"
+    },
+    "rooms": {
+      "title": "Choose by room",
+      "subtitle": "Tiles with the right technical properties for every space"
+    },
+    "collections": {
+      "title": "Popular collections",
+      "subtitle": "Floor, wall and decor in one series — colours and formats match",
+      "all": "All collections"
+    },
+    "new": {
+      "title": "New arrivals",
+      "subtitle": "Latest items in stock"
+    },
+    "calculator": {
+      "title": "How much tile does your room need?",
+      "subtitle": "Work it out in 30 seconds: area, box count, waste allowance and estimated cost.",
+      "cta": "Start calculating"
+    },
+    "brands": {
+      "title": "Brands",
+      "subtitle": "Factories from Spain, Italy, China and Uzbekistan"
+    },
+    "stores": {
+      "title": "Our stores",
+      "subtitle": "Come and see — the showroom displays tiles already laid"
+    },
+    "why": {
+      "title": "Why Stroy Dom",
+      "assortment": {
+        "title": "500+ items",
+        "text": "From budget series to premium porcelain — all under one roof."
+      },
+      "experience": {
+        "title": "10+ years of experience",
+        "text": "We advise which tile suits which room."
+      },
+      "warranty": {
+        "title": "Warranty and exchange",
+        "text": "Factory defects are replaced without argument."
+      },
+      "delivery": {
+        "title": "Delivery",
+        "text": "Across Tashkent and to the regions with our own transport."
+      }
+    }
+  },
+  "footer": {
+    "about": "Stroy Dom is a ceramic tile showroom in Tashkent. This catalogue is for browsing; purchases are made in store.",
+    "sections": "Sections",
+    "contacts": "Contacts",
+    "rights": "All rights reserved.",
+    "workHours": "Opening hours"
+  },
+  "errors": {
+    "notFoundTitle": "Page not found",
+    "notFoundText": "There is no page at this address. Continue from the catalogue.",
+    "genericTitle": "Something went wrong",
+    "genericText": "Reload the page or go back to the catalogue.",
+    "retry": "Try again",
+    "toCatalog": "Go to catalogue"
+  }
+}

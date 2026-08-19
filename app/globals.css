@@ -1,0 +1,141 @@
+@import 'tailwindcss';
+
+/*
+ * Dizayn tizimi — "Galereya, doʻkon emas".
+ * Barcha ranglar CSS oʻzgaruvchilarida: dark mode faqat qiymatlarni almashtiradi.
+ */
+:root {
+  --bg: #fafaf8;
+  --surface: #ffffff;
+  --surface-alt: #f4f2ee;
+  --ink: #1a1a1a;
+  --ink-muted: #6b6b6b;
+  --border: #e8e6e1;
+  --border-strong: #d6d2ca;
+  --accent: #b8763e;
+  --accent-deep: #8a5528;
+  --accent-soft: #f6ece3;
+  --success: #2e7d5b;
+  --warn: #c9812a;
+  --danger: #b4413a;
+  --overlay: rgb(26 26 26 / 0.45);
+}
+
+[data-theme='dark'] {
+  --bg: #131211;
+  --surface: #1b1a18;
+  --surface-alt: #232120;
+  --ink: #f2f0ec;
+  --ink-muted: #a5a099;
+  --border: #302d2a;
+  --border-strong: #423e39;
+  --accent: #d08c4e;
+  --accent-deep: #b8763e;
+  --accent-soft: #2a211a;
+  --success: #4aa87f;
+  --warn: #dda254;
+  --danger: #d4655e;
+  --overlay: rgb(0 0 0 / 0.6);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, sans-serif;
+
+  /* Plitka — toʻrtburchak mahsulot, shakl ham toza qirrali. */
+  --radius-image: 4px;
+  --radius-button: 8px;
+  --radius-card: 12px;
+
+  --shadow-subtle: 0 1px 2px rgb(0 0 0 / 0.04);
+  --shadow-raised: 0 2px 8px rgb(0 0 0 / 0.06);
+
+  /* 8px grid */
+  --spacing: 0.25rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv02', 'cv03', 'cv04';
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--accent-deep);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  max-width: 88rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Mobil pastki navigatsiya balandligi uchun qoʻshimcha joy. */
+@utility pb-mobile-nav {
+  padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+
+  @media (width >= 64rem) {
+    padding-bottom: 0;
+  }
+}
