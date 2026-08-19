@@ -113,3 +113,71 @@ shu tufayli admin panelga til prefiksi yopishmaydi.
 **Sabab.** Dastlab oʻz implementatsiyam yozilgandi, lekin Tailwind ning konflikt
 qoidalari (arbitrary qiymatlar, variantlar, `p-`/`px-`/`pt-` ierarxiyasi) qoʻlda
 yozilganda ishonchsiz boʻladi. `tailwind-merge@3` Tailwind v4 ni toʻliq qoʻllab-quvvatlaydi.
+
+---
+
+## 10. Narxni yashirish bazada hal qilinadi, ilovada emas
+
+**Qaror.** `price_visible = false` boʻlgan mahsulotning narxi:
+1. `anon` roliga `products` jadvali umuman berilmaydi (`revoke all`);
+2. anon faqat `products_public` view'idan oʻqiydi, u yerda narx
+   `case when price_visible then price_per_sqm end` orqali `null` ga aylanadi.
+
+**Sabab.** Ilova qatlamidagi `if (product.price_visible)` tekshiruvi bitta unutilgan
+joyda buziladi — masalan API javobida yoki JSON-LD da. Baza darajasida esa narx
+jismonan mavjud emas: PostgREST orqali toʻgʻridan-toʻgʻri soʻrov ham hech narsa bermaydi.
+Bu lokal PostgreSQL da `set role anon` bilan sinovdan oʻtkazildi.
+
+---
+
+## 11. Anon uchun alohida RLS siyosatlari
+
+**Qaror.** `brands`, `collections`, `stores` uchun ikkita siyosat: anon uchun
+`using (is_active)`, authenticated uchun `using (is_active or public.is_staff())`.
+
+**Sabab.** Dastlab bitta umumiy siyosat yozilgandi, lekin `is_staff()` funksiyasiga
+anon roliga EXECUTE berilmagani uchun har bir anonim soʻrov
+`permission denied for function is_staff` xatosi bilan tugadi. Funksiyani anon'ga
+ochish oʻrniga siyosatlar ajratildi — anon rolining hujum yuzasi kengaymaydi.
+
+---
+
+## 12. Mahsulot rasmlari: deterministik SVG generatori
+
+**Qaror.** Seed'dagi barcha rasmlar `/api/tile-image` marshruti orqali generatsiya
+qilinadi: naqsh (marmar/beton/yogʻoch/gʻisht/…), rang, variant (tekstura, studiya,
+interyer) va urugʻ parametrlariga qarab deterministik SVG chiziladi.
+
+**Sabab.** Tashqi foto-xostinglarga (Unsplash va sh.k.) bogʻlanish ikki muammo
+tugʻdiradi: havolalar vaqt oʻtib buziladi va ishlab chiqish muhitida tarmoq siyosati
+ularni bloklashi mumkin — natijada katalog "singan rasm" bilan toʻlib qoladi.
+Generator esa: 0 ta tashqi soʻrov, har bir mahsulot oʻz rangi/naqshi bilan koʻrinadi,
+fayl hajmi bir necha KB va abadiy keshlanadi.
+
+**Muhim.** Bu — vaqtinchalik emas, balki *zaxira* qatlam. Admin panel orqali zavod
+va oʻz suratlaringiz yuklangach, `product_images.url` shunchaki Storage havolasiga
+almashadi; ilova kodiga tegilmaydi (`isGeneratedImage()` faqat optimizatsiya rejimini
+tanlash uchun ishlatiladi).
+
+---
+
+## 13. TypeScript tiplari: Supabase CLI + `psql` zaxira generatori
+
+**Qaror.** `pnpm db:types` rasmiy yoʻl boʻlib qoladi, ammo qoʻshimcha ravishda
+`scripts/gen-db-types.mjs` yozildi — u faqat `psql` ga tayanadi.
+
+**Sabab.** Supabase CLI ning typegen buyrugʻi Docker konteynerini ishga tushiradi.
+Docker mavjud boʻlmagan muhitda (CI runner, cheklangan sandbox) tiplarni yangilash
+imkonsiz boʻlib qolardi. Zaxira generator bir xil formatdagi natija beradi.
+
+---
+
+## 14. Qidiruvda `word_similarity`, oddiy `similarity` emas
+
+**Qaror.** Trigram boʻyicha yaqinlikni oʻlchashda `word_similarity(query, search_text)`
+ishlatiladi.
+
+**Sabab.** `search_text` uzun hujjat (nom + brend + kolleksiya + sinonimlar + translit).
+Oddiy `similarity()` uzunlikka boʻlinib ketadi: "karara" uchun 0.03 chiqdi va saralash
+maʼnosini yoʻqotdi. `word_similarity()` esa hujjatning eng mos qismini oʻlchaydi va
+oʻsha soʻrov uchun 0.75 beradi. Lokal bazada oʻlchab tekshirildi.
