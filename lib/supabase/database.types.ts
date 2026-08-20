@@ -751,6 +751,13 @@ export type Database = {
         };
         Returns: string;
       };
+      search_all: {
+        Args: {
+          p_query: string;
+          p_limit?: number;
+        };
+        Returns: Json;
+      };
       size_label: {
         Args: {
           p_width: number;
