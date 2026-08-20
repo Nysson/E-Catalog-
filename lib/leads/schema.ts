@@ -20,6 +20,8 @@ export const leadFormSchema = z.object({
   locale: localeSchema.default('uz'),
   /** Honeypot: odam bu maydonni koʻrmaydi, bot toʻldiradi. */
   website: z.string().max(0).optional(),
+  /** Telegram Mini App'dan kelgan foydalanuvchi id'si. */
+  telegramId: z.number().int().positive().optional(),
   utm: z.record(z.string(), z.string()).optional(),
 });
 

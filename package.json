@@ -13,7 +13,9 @@
     "test:watch": "vitest",
     "db:types": "supabase gen types typescript --local > lib/supabase/database.types.ts",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "telegram:set": "node scripts/telegram-webhook.mjs set",
+    "telegram:info": "node scripts/telegram-webhook.mjs info"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.1",
@@ -31,10 +33,12 @@
     "@radix-ui/react-visually-hidden": "^1.2.11",
     "@supabase/ssr": "^0.12.4",
     "@supabase/supabase-js": "^2.112.3",
+    "@twa-dev/sdk": "^8.0.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "exceljs": "^4.4.0",
     "framer-motion": "^13.1.0",
+    "grammy": "^1.45.1",
     "lucide-react": "^1.33.0",
     "next": "15.5.23",
     "next-intl": "^4.3.3",

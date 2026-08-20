@@ -304,3 +304,28 @@ tugma bilan qaytariladi.
 **Tekshirildi.** Lokal PostgreSQL + PostgREST muhitida brauzer orqali: 3 qatorli fayl
 (1 yangi, 1 yangilash, 1 xato) yuklandi, oldindan koʻrish toʻgʻri sonlarni koʻrsatdi,
 yozildi va qaytarildi — mahsulot oʻchdi, oʻzgartirilgan narx tiklandi.
+
+---
+
+## 24. Telegram Mini App — alohida marshrut guruhida
+
+**Qaror.** Ommaviy sahifalar `app/[locale]/(site)/` guruhiga koʻchirildi;
+`/tg` esa guruhdan tashqarida qoldi.
+
+**Sabab.** Mini App Telegram ilovasining ichida ochiladi va u yerda oʻz
+navigatsiyasi bor. Sayt sarlavhasi, pastki menyusi va futeri kichik ekranda
+faqat joy egallaydi va ikki xil navigatsiya chalkashlik tugʻdiradi. Marshrut
+guruhi bu muammoni URL ni oʻzgartirmasdan hal qiladi: `[locale]/layout.tsx`
+da faqat html qobigʻi va providerlar, sayt bezaklari esa `(site)/layout.tsx` da.
+
+---
+
+## 25. Webhook: sekret boʻlmasa — 503, ochiq ishlamaydi
+
+**Qaror.** `TELEGRAM_WEBHOOK_SECRET` sozlanmagan boʻlsa, webhook marshruti
+xizmatni umuman koʻrsatmaydi (503). Sekret notoʻgʻri boʻlsa — 401.
+
+**Sabab.** Webhook manzili internetda ochiq turadi. Sekretsiz ishlatish
+har kimga bot nomidan soxta xabar yuborish imkonini berardi. "Sozlanmagan
+boʻlsa ishlamaydi" — "sozlanmagan boʻlsa hammaga ochiq" dan xavfsizroq
+standart holat. Tekshirildi: sekretsiz va notoʻgʻri sekret bilan 401.

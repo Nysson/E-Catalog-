@@ -442,5 +442,21 @@
     "company": "Tashkilot",
     "hours": "Ish vaqti",
     "allStores": "Barcha filiallar"
+  },
+  "telegram": {
+    "title": "Stroy Dom katalogi",
+    "subtitle": "Plitkani tanlang — ariza qoldiring yoki doʻkonga aniq kod bilan boring.",
+    "search": "Nom yoki kod boʻyicha qidiring",
+    "popular": "Ommabop pozitsiyalar",
+    "results": "Natijalar",
+    "empty": "Hech narsa topilmadi",
+    "leave": "Ariza qoldirish",
+    "selected": "Tanlangan: {name}",
+    "openSite": "Saytda ochish",
+    "greeting": "Assalomu alaykum, {name}!",
+    "phonePrompt": "Telefon raqamingizni qoldiring — qoʻngʻiroq qilamiz.",
+    "send": "Yuborish",
+    "sent": "Arizangiz qabul qilindi",
+    "loading": "Yuklanmoqda…"
   }
 }

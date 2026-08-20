@@ -59,6 +59,7 @@ export async function submitLead(input: unknown): Promise<LeadResult> {
     p_locale: data.locale,
     p_utm: data.utm ?? {},
     p_ip_hash: ipHash,
+    p_telegram_id: data.telegramId ?? undefined,
   });
 
   if (error || !result || typeof result !== 'object') {

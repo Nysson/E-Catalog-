@@ -442,5 +442,21 @@
     "company": "Company",
     "hours": "Opening hours",
     "allStores": "All branches"
+  },
+  "telegram": {
+    "title": "Stroy Dom catalogue",
+    "subtitle": "Pick a tile — leave a request or come in with the exact SKU.",
+    "search": "Search by name or SKU",
+    "popular": "Popular items",
+    "results": "Results",
+    "empty": "Nothing found",
+    "leave": "Request a call",
+    "selected": "Selected: {name}",
+    "openSite": "Open on the site",
+    "greeting": "Hello, {name}!",
+    "phonePrompt": "Leave your phone number and we will call you back.",
+    "send": "Send",
+    "sent": "Request received",
+    "loading": "Loading…"
   }
 }
