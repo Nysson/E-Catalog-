@@ -74,7 +74,7 @@ begin
       p.id, p.sku, p.slug, p.name, p.category, p.room_types, p.color_group,
       p.color_hex, p.pattern, p.surface, p.width_cm, p.height_cm,
       p.pei_class, p.frost_resistant, p.rectified, p.antislip_class,
-      p.sqm_per_box, p.pcs_per_box, p.is_new, p.is_sale, p.price_visible,
+      p.sqm_per_box, p.pcs_per_box, p.weight_per_box_kg, p.is_new, p.is_sale, p.price_visible,
       p.view_count, p.created_at,
       case when p.price_visible then p.price_per_sqm end as price_per_sqm,
       case when p.price_visible then p.price_per_box end as price_per_box,
@@ -179,6 +179,7 @@ begin
         'collection_slug', collection_slug, 'collection_name', collection_name,
         'stock_status', stock_status, 'stock_qty', stock_qty,
         'sqm_per_box', sqm_per_box,
+        'weight_per_box_kg', weight_per_box_kg,
         'images', images
       ) order by rn)
       from page_ranked

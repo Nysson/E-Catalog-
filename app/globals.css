@@ -139,3 +139,34 @@
     padding-bottom: 0;
   }
 }
+
+/*
+ * Chop etish (PDF ga saqlash).
+ * Alohida PDF kutubxonasi oʻrniga brauzerning "Save as PDF" imkoniyati
+ * ishlatiladi — kirill va oʻzbek lotin belgilari shrift muammosisiz chiqadi
+ * (DECISIONS.md, 18-band).
+ */
+@media print {
+  header[class*='sticky'],
+  footer,
+  nav[aria-label] {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+  }
+
+  main {
+    padding-bottom: 0 !important;
+  }
+
+  .container-page {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  a[href]::after {
+    content: '';
+  }
+}

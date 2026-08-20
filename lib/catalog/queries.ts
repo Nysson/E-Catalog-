@@ -39,6 +39,7 @@ export const productCardSchema = z.object({
   stock_status: stockStatusSchema,
   stock_qty: z.number(),
   sqm_per_box: z.number().nullable(),
+  weight_per_box_kg: z.number().nullable().default(null),
   images: z.array(imageSchema).default([]),
 });
 

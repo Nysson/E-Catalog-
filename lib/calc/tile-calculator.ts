@@ -67,12 +67,12 @@ export function wallArea(
   openings: ReadonlyArray<Opening> = [],
 ): number {
   const gross = positive(perimeterM) * positive(heightM);
-  const cut = openings.reduce(
-    (sum, opening) =>
-      sum +
-      positive(opening.width) * positive(opening.height) * Math.max(1, opening.count ?? 1),
-    0,
-  );
+  const cut = openings.reduce((sum, opening) => {
+    // `count` koʻrsatilmagan boʻlsa bitta deb hisoblanadi, ammo aniq 0 berilgan
+    // boʻlsa hech narsa chegirilmaydi.
+    const count = opening.count === undefined ? 1 : Math.max(0, Math.floor(opening.count));
+    return sum + positive(opening.width) * positive(opening.height) * count;
+  }, 0);
 
   return round2(Math.max(0, gross - cut));
 }

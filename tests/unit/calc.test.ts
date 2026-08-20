@@ -51,6 +51,21 @@ describe('maydon hisoblash', () => {
     ).toBe(42.51);
   });
 
+  it('ochiqlik soni 0 boʻlsa, hech narsa chegirilmaydi', () => {
+    // Kalkulyatorda eshik/deraza soni 0 boʻlganda ham bittadan chegirilib
+    // ketgan edi — devor maydoni haqiqiydan kam chiqardi.
+    expect(
+      wallArea(14, 2.7, [
+        { width: 0.9, height: 2.1, count: 0 },
+        { width: 1.4, height: 1.5, count: 0 },
+      ]),
+    ).toBe(37.8);
+  });
+
+  it('count koʻrsatilmasa bitta deb hisoblanadi', () => {
+    expect(wallArea(10, 3, [{ width: 1, height: 2 }])).toBe(28);
+  });
+
   it('ochiqliklar devordan katta boʻlsa, natija 0', () => {
     expect(wallArea(4, 2, [{ width: 10, height: 10 }])).toBe(0);
   });
@@ -152,5 +167,64 @@ describe('plitka miqdorini hisoblash', () => {
     const result = calculateTiles({ areaSqm: 12.96, sqmPerBox: 1.44, wastePercent: 0 });
     expect(result.boxes).toBe(9);
     expect(result.coveredSqm).toBe(12.96);
+  });
+});
+
+describe('kalkulyator URL parametrlari', () => {
+  it('standart qiymatlar URL ga tushmaydi', async () => {
+    const { DEFAULT_CALC_PARAMS, buildCalcQuery } = await import('@/lib/calc/params');
+    expect(buildCalcQuery(DEFAULT_CALC_PARAMS)).toBe('');
+  });
+
+  it('oʻzgargan qiymatlarni yozadi va qaytadan oʻqiydi', async () => {
+    const { DEFAULT_CALC_PARAMS, buildCalcQuery, parseCalcParams } =
+      await import('@/lib/calc/params');
+
+    const query = buildCalcQuery({
+      ...DEFAULT_CALC_PARAMS,
+      u: 6,
+      k: 5,
+      devor: true,
+      eshik: 1,
+      deraza: 2,
+      zaxira: 15,
+      plitka: 'carrara-white-60x120-mat',
+    });
+
+    const restored = parseCalcParams(Object.fromEntries(new URLSearchParams(query.slice(1))));
+
+    expect(restored.u).toBe(6);
+    expect(restored.k).toBe(5);
+    expect(restored.devor).toBe(true);
+    expect(restored.eshik).toBe(1);
+    expect(restored.deraza).toBe(2);
+    expect(restored.zaxira).toBe(15);
+    expect(restored.plitka).toBe('carrara-white-60x120-mat');
+  });
+
+  it('notoʻgʻri qiymatlarda standartga qaytadi', async () => {
+    const { parseCalcParams } = await import('@/lib/calc/params');
+    const params = parseCalcParams({
+      u: 'salom',
+      zaxira: '99',
+      shakl: 'aylana',
+      plitka: 'X X',
+    });
+
+    expect(params.u).toBe(0);
+    expect(params.zaxira).toBe(10);
+    expect(params.shakl).toBe('tugri');
+    expect(params.plitka).toBeUndefined();
+  });
+
+  it('qismlarni oʻqiydi va qaytadan yozadi', async () => {
+    const { parseParts, serializeParts } = await import('@/lib/calc/params');
+    const parts = parseParts('4x3;2x1.5;xx');
+
+    expect(parts).toEqual([
+      { length: 4, width: 3 },
+      { length: 2, width: 1.5 },
+    ]);
+    expect(serializeParts(parts)).toBe('4x3;2x1.5');
   });
 });

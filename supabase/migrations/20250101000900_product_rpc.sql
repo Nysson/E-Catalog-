@@ -28,6 +28,7 @@ as $$
     'stock_status', coalesce(s.status, 'yoq'::public.stock_status),
     'stock_qty', coalesce(s.total_qty_sqm, 0),
     'sqm_per_box', p.sqm_per_box,
+    'weight_per_box_kg', p.weight_per_box_kg,
     'images', coalesce((
       select jsonb_agg(jsonb_build_object('url', i.url, 'alt', i.alt, 'type', i.type, 'blur', i.blur_data)
              order by i.sort_order)

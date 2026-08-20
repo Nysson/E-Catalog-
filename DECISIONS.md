@@ -226,3 +226,40 @@ sahifalash havolalari (qidiruv tizimlari uchun) birga turadi. Tugma
 **Sabab.** Cheksiz skroll SEO uchun yomon: robot ikkinchi sahifadagi mahsulotlarni
 umuman koʻrmaydi. Faqat raqamli sahifalash esa mobil foydalanuvchi uchun noqulay.
 Ikkalasi birga — mijoz uchun qulaylik, robot uchun toʻliq indeksatsiya.
+
+---
+
+## 18. PDF: brauzerning "Save as PDF" imkoniyati, alohida kutubxona emas
+
+**Qaror.** Kalkulyator natijasi `window.print()` va chop etish uslublari (`@media print`)
+orqali PDF ga saqlanadi.
+
+**Sabab.** `jsPDF`/`pdfmake` bundle'ga ~350 KB qoʻshadi va — eng muhimi — ularning
+standart shriftlari kirill va oʻzbek lotin belgilarini (ʻ, ʼ, ч, ш) qoʻllab-quvvatlamaydi;
+buning uchun alohida shrift faylini base64 qilib yuklash kerak boʻlardi, bu esa yana
+~300 KB. Brauzerning chop etish oynasi esa sahifadagi shriftni oʻzi ishlatadi: matn
+uch tilda ham toʻgʻri chiqadi, mobil qurilmalarda ham "PDF ga saqlash" mavjud.
+
+---
+
+## 19. Yandex xaritasi: vidjet iframe, JS API emas
+
+**Qaror.** Doʻkonlar sahifasida `yandex.uz/map-widget/v1/` iframe ishlatiladi.
+
+**Sabab.** JS API uchun API kalit kerak (va u domenga bogʻlanadi). Vidjet esa kalitsiz
+ishlaydi, `loading="lazy"` bilan sahifa tezligiga taʼsir qilmaydi va marker hamda
+"yoʻnalish qurish" tugmasini oʻzi beradi. Kalit talab qiladigan funksiyalar (geokodlash,
+klasterlash) bu loyihada kerak emas. `NEXT_PUBLIC_YANDEX_MAPS_API_KEY` kelajak uchun
+`.env.example` da qoldirildi.
+
+---
+
+## 20. Kalkulyator holati URL da, server holatida emas
+
+**Qaror.** Barcha kiritmalar (xona shakli, oʻlchamlar, devor, eshik/deraza soni, zaxira,
+tanlangan plitka) query-paramlarga yoziladi; sahifa server tarafda oʻsha paramlardan
+qayta tiklanadi.
+
+**Sabab.** Mijoz hisobni sotuvchiga yoki ustaga yuborishi kerak. Havola oʻzi hisobni
+saqlagani uchun hech qanday baza yozuvi, sessiya yoki qisqartirilgan havola xizmati
+kerak emas. Ulashilgan havolani ochgan odam aynan oʻsha hisobni koʻradi.
