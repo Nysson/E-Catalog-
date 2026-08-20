@@ -28,7 +28,9 @@ describe('plitka rasm generatori', () => {
       height: 400,
     } as const;
 
-    expect(renderTileSvg({ ...base, seed: 'a' })).not.toBe(renderTileSvg({ ...base, seed: 'b' }));
+    expect(renderTileSvg({ ...base, seed: 'a' })).not.toBe(
+      renderTileSvg({ ...base, seed: 'b' }),
+    );
   });
 
   it('barcha naqsh va variant kombinatsiyalari yaroqli SVG beradi', () => {

@@ -28,7 +28,7 @@ export function LocaleSwitcher({ className }: { className?: string }) {
       role="group"
       aria-label={t('languageSwitcher')}
       className={cn(
-        'flex items-center gap-0.5 rounded-button border border-border bg-surface p-0.5',
+        'rounded-button border-border bg-surface flex items-center gap-0.5 border p-0.5',
         isPending && 'opacity-60',
         className,
       )}

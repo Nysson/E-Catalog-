@@ -65,7 +65,12 @@ export function renderTileSvg(options: TileImageOptions): string {
   ].join('');
 }
 
-function defs(color: string, accent: string, pattern: TilePattern, variant: TileVariant): string {
+function defs(
+  color: string,
+  accent: string,
+  pattern: TilePattern,
+  variant: TileVariant,
+): string {
   const grain = pattern === 'beton' || pattern === 'tosh' ? 0.9 : 0.45;
   return [
     '<defs>',
@@ -157,7 +162,9 @@ function marbleVeins(w: number, h: number, accent: string, random: () => number)
       const x = (w * 1.1 * s) / steps - w * 0.05;
       const cx = x - w / (steps * 2);
       y += (random() - 0.5) * h * 0.22;
-      points.push(`Q ${round(cx)} ${round(y + (random() - 0.5) * h * 0.1)} ${round(x)} ${round(y)}`);
+      points.push(
+        `Q ${round(cx)} ${round(y + (random() - 0.5) * h * 0.1)} ${round(x)} ${round(y)}`,
+      );
     }
 
     const width = 0.8 + random() * 3.2;
@@ -189,7 +196,13 @@ function travertineStreaks(w: number, h: number, color: string, random: () => nu
   return `<g>${rows.join('')}</g>`;
 }
 
-function woodGrain(w: number, h: number, color: string, accent: string, random: () => number): string {
+function woodGrain(
+  w: number,
+  h: number,
+  color: string,
+  accent: string,
+  random: () => number,
+): string {
   const lines: string[] = [];
   const count = 22 + Math.floor(random() * 10);
 

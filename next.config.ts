@@ -20,9 +20,7 @@ const nextConfig: NextConfig = {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
       { protocol: 'https', hostname: 'images.unsplash.com' },
-      ...(supabaseHost
-        ? ([{ protocol: 'https', hostname: supabaseHost }] as const)
-        : []),
+      ...(supabaseHost ? ([{ protocol: 'https', hostname: supabaseHost }] as const) : []),
     ],
   },
   experimental: {

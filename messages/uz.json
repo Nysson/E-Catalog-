@@ -113,5 +113,27 @@
     "genericText": "Sahifani qayta yuklab koʻring yoki katalogga qayting.",
     "retry": "Qayta urinish",
     "toCatalog": "Katalogga oʻtish"
+  },
+  "stock": {
+    "bor": "Bor",
+    "kam": "Kam qoldi",
+    "yoq": "Yoʻq",
+    "buyurtmaga": "Buyurtmaga",
+    "inStore": "{store} — {qty} m² bor",
+    "lowInStore": "{store} — kam qoldi ({qty} m²)",
+    "noneInStore": "{store} — hozircha yoʻq",
+    "orderInStore": "{store} — buyurtmaga olinadi",
+    "title": "Doʻkonlardagi qoldiq"
+  },
+  "search": {
+    "title": "Katalogdan qidirish",
+    "hint": "Nom, kolleksiya yoki artikul (SKU) boʻyicha yozing. Rus va oʻzbek tilida ham topadi.",
+    "popular": "Ommabop soʻrovlar",
+    "empty": "Hech narsa topilmadi",
+    "emptyHint": "Imloni tekshiring yoki quyidagi soʻrovlardan birini sinab koʻring.",
+    "results": "Natijalar",
+    "products": "Mahsulotlar",
+    "collections": "Kolleksiyalar",
+    "brands": "Brendlar"
   }
 }

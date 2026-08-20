@@ -17,7 +17,8 @@ export const routes = {
   telegramApp: '/tg',
 } as const;
 
-export type NavKey = 'catalog' | 'collections' | 'brands' | 'calculator' | 'stores' | 'contacts';
+export type NavKey =
+  'catalog' | 'collections' | 'brands' | 'calculator' | 'stores' | 'contacts';
 
 export const mainNav: ReadonlyArray<{ key: NavKey; href: string }> = [
   { key: 'catalog', href: routes.catalog },

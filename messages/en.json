@@ -113,5 +113,27 @@
     "genericText": "Reload the page or go back to the catalogue.",
     "retry": "Try again",
     "toCatalog": "Go to catalogue"
+  },
+  "stock": {
+    "bor": "In stock",
+    "kam": "Low stock",
+    "yoq": "Out of stock",
+    "buyurtmaga": "To order",
+    "inStore": "{store} — {qty} m² in stock",
+    "lowInStore": "{store} — low stock ({qty} m²)",
+    "noneInStore": "{store} — none right now",
+    "orderInStore": "{store} — available to order",
+    "title": "Stock by store"
+  },
+  "search": {
+    "title": "Search the catalogue",
+    "hint": "Type a name, collection or SKU. Works in Russian and Uzbek too.",
+    "popular": "Popular searches",
+    "empty": "Nothing found",
+    "emptyHint": "Check the spelling or try one of the searches below.",
+    "results": "Results",
+    "products": "Products",
+    "collections": "Collections",
+    "brands": "Brands"
   }
 }

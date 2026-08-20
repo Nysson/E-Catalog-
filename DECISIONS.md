@@ -58,6 +58,7 @@ yuklaydi — biznes uchun yetarli aniqlik. Interfeys esa kelajakni ochiq qoldira
 ## 5. Koʻp tillilik: URL prefiksi doim, matnlar `messages/*.json`, DB da `jsonb`
 
 **Qaror.**
+
 - Marshrutlar: `/uz`, `/ru`, `/en` — `localePrefix: 'always'`.
 - Interfeys matnlari: `messages/{uz,ru,en}.json` (next-intl).
 - Bazadagi kontent: `_uz`/`_ru`/`_en` ustunlari emas, bitta `jsonb` ustun
@@ -119,6 +120,7 @@ yozilganda ishonchsiz boʻladi. `tailwind-merge@3` Tailwind v4 ni toʻliq qoʻll
 ## 10. Narxni yashirish bazada hal qilinadi, ilovada emas
 
 **Qaror.** `price_visible = false` boʻlgan mahsulotning narxi:
+
 1. `anon` roliga `products` jadvali umuman berilmaydi (`revoke all`);
 2. anon faqat `products_public` view'idan oʻqiydi, u yerda narx
    `case when price_visible then price_per_sqm end` orqali `null` ga aylanadi.
@@ -154,7 +156,7 @@ ularni bloklashi mumkin — natijada katalog "singan rasm" bilan toʻlib qoladi.
 Generator esa: 0 ta tashqi soʻrov, har bir mahsulot oʻz rangi/naqshi bilan koʻrinadi,
 fayl hajmi bir necha KB va abadiy keshlanadi.
 
-**Muhim.** Bu — vaqtinchalik emas, balki *zaxira* qatlam. Admin panel orqali zavod
+**Muhim.** Bu — vaqtinchalik emas, balki _zaxira_ qatlam. Admin panel orqali zavod
 va oʻz suratlaringiz yuklangach, `product_images.url` shunchaki Storage havolasiga
 almashadi; ilova kodiga tegilmaydi (`isGeneratedImage()` faqat optimizatsiya rejimini
 tanlash uchun ishlatiladi).

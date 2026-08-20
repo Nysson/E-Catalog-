@@ -86,7 +86,9 @@ function mapSqlName(name) {
   const normalized = name.toLowerCase().replace(/\s+/g, '');
   if (normalized.startsWith('character') || normalized === 'text') return 'string';
   if (normalized === 'boolean') return 'boolean';
-  if (['integer', 'bigint', 'smallint', 'numeric', 'real', 'doubleprecision'].includes(normalized)) {
+  if (
+    ['integer', 'bigint', 'smallint', 'numeric', 'real', 'doubleprecision'].includes(normalized)
+  ) {
     return 'number';
   }
   if (normalized === 'jsonb' || normalized === 'json') return 'Json';
@@ -195,7 +197,10 @@ for (const [name, args, result] of functionRows) {
       const [argName, ...rest] = part.split(/\s+/);
       const raw = rest.join(' ') || 'text';
       const isArray = raw.endsWith('[]');
-      const udt = raw.replace(/\[\]$/, '').replace(/^public\./, '').trim();
+      const udt = raw
+        .replace(/\[\]$/, '')
+        .replace(/^public\./, '')
+        .trim();
       const base = enums.has(udt)
         ? `Database['public']['Enums']['${udt}']`
         : (SCALARS[udt] ?? mapSqlName(udt));

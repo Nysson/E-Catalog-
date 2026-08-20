@@ -19,11 +19,11 @@ export default function LocaleError({
   return (
     <div className="container-page flex min-h-[60svh] flex-col items-center justify-center py-20 text-center">
       <h1 className="text-2xl font-bold sm:text-3xl">{t('genericTitle')}</h1>
-      <p className="mt-3 max-w-md text-sm text-ink-muted">{t('genericText')}</p>
+      <p className="text-ink-muted mt-3 max-w-md text-sm">{t('genericText')}</p>
       <button
         type="button"
         onClick={reset}
-        className="mt-8 inline-flex min-h-11 items-center rounded-button bg-accent px-6 text-sm font-semibold text-white transition-colors hover:bg-accent-deep"
+        className="rounded-button bg-accent hover:bg-accent-deep mt-8 inline-flex min-h-11 items-center px-6 text-sm font-semibold text-white transition-colors"
       >
         {t('retry')}
       </button>

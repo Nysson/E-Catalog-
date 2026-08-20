@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { SmartImage } from '@/components/ui/smart-image';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { routes } from '@/lib/routes';
@@ -20,9 +20,9 @@ export async function RoomGrid() {
           <li key={room}>
             <Link
               href={`${routes.catalog}?xona=${room}`}
-              className="group relative block aspect-4/3 overflow-hidden rounded-card bg-surface-alt"
+              className="group rounded-card bg-surface-alt relative block aspect-4/3 overflow-hidden"
             >
-              <Image
+              <SmartImage
                 src={ROOM_IMAGES[room]}
                 alt={tRooms(room)}
                 fill

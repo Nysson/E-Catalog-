@@ -1,14 +1,14 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Calculator, LayoutGrid, MapPin, MessageCircle, Search } from 'lucide-react';
+import { Calculator, LayoutGrid, MapPin, MessageCircle } from 'lucide-react';
 import { Link, usePathname } from '@/i18n/navigation';
+import { SearchOverlay } from '@/components/search/search-overlay';
 import { routes } from '@/lib/routes';
 import { cn } from '@/lib/utils/cn';
 
 const items = [
   { key: 'catalog', href: routes.catalog, Icon: LayoutGrid },
-  { key: 'search', href: routes.search, Icon: Search },
   { key: 'calculator', href: routes.calculator, Icon: Calculator },
   { key: 'stores', href: routes.stores, Icon: MapPin },
   { key: 'contacts', href: routes.contacts, Icon: MessageCircle },
@@ -22,9 +22,12 @@ export function MobileNav() {
   return (
     <nav
       aria-label={t('menu')}
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
+      className="border-border bg-surface/95 fixed inset-x-0 bottom-0 z-40 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
     >
       <ul className="grid grid-cols-5">
+        <li>
+          <SearchOverlay variant="nav" />
+        </li>
         {items.map(({ key, href, Icon }) => {
           const isActive = pathname === href || pathname.startsWith(`${href}/`);
           return (

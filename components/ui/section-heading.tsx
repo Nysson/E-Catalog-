@@ -14,13 +14,13 @@ export function SectionHeading({ title, subtitle, action, className }: Props) {
       <div className="max-w-2xl">
         <h2 className="text-2xl font-bold sm:text-3xl">{title}</h2>
         {subtitle ? (
-          <p className="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">{subtitle}</p>
+          <p className="text-ink-muted mt-2 text-sm leading-relaxed sm:text-base">{subtitle}</p>
         ) : null}
       </div>
       {action ? (
         <Link
           href={action.href}
-          className="text-sm font-semibold text-accent underline-offset-4 hover:underline"
+          className="text-accent text-sm font-semibold underline-offset-4 hover:underline"
         >
           {action.label}
         </Link>

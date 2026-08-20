@@ -13,18 +13,16 @@ export async function SiteFooter() {
   ]);
 
   return (
-    <footer className="mt-24 border-t border-border bg-surface">
+    <footer className="border-border bg-surface mt-24 border-t">
       <div className="container-page grid gap-10 py-12 md:grid-cols-3 lg:grid-cols-4">
         <div className="space-y-4 lg:col-span-2">
           <Logo />
-          <p className="max-w-md text-sm leading-relaxed text-ink-muted">
-            {tFooter('about')}
-          </p>
+          <p className="text-ink-muted max-w-md text-sm leading-relaxed">{tFooter('about')}</p>
           <LocaleSwitcher className="w-fit sm:hidden" />
         </div>
 
         <div>
-          <h2 className="mb-4 text-xs font-semibold tracking-[0.12em] text-ink-muted uppercase">
+          <h2 className="text-ink-muted mb-4 text-xs font-semibold tracking-[0.12em] uppercase">
             {tFooter('sections')}
           </h2>
           <ul className="space-y-2.5">
@@ -32,7 +30,7 @@ export async function SiteFooter() {
               <li key={item.key}>
                 <Link
                   href={item.href}
-                  className="text-sm text-ink transition-colors hover:text-accent"
+                  className="text-ink hover:text-accent text-sm transition-colors"
                 >
                   {tNav(item.key)}
                 </Link>
@@ -42,13 +40,13 @@ export async function SiteFooter() {
         </div>
 
         <div>
-          <h2 className="mb-4 text-xs font-semibold tracking-[0.12em] text-ink-muted uppercase">
+          <h2 className="text-ink-muted mb-4 text-xs font-semibold tracking-[0.12em] uppercase">
             {tFooter('contacts')}
           </h2>
           <ul className="space-y-2.5 text-sm">
             {siteConfig.phones.map((phone) => (
               <li key={phone}>
-                <a href={telHref(phone)} className="transition-colors hover:text-accent">
+                <a href={telHref(phone)} className="hover:text-accent transition-colors">
                   {phone}
                 </a>
               </li>
@@ -56,7 +54,7 @@ export async function SiteFooter() {
             <li>
               <a
                 href={`mailto:${siteConfig.email}`}
-                className="transition-colors hover:text-accent"
+                className="hover:text-accent transition-colors"
               >
                 {siteConfig.email}
               </a>
@@ -66,7 +64,7 @@ export async function SiteFooter() {
                 href={siteConfig.telegram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-colors hover:text-accent"
+                className="hover:text-accent transition-colors"
               >
                 Telegram
               </a>
@@ -76,7 +74,7 @@ export async function SiteFooter() {
                 href={siteConfig.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-colors hover:text-accent"
+                className="hover:text-accent transition-colors"
               >
                 Instagram
               </a>
@@ -85,8 +83,8 @@ export async function SiteFooter() {
         </div>
       </div>
 
-      <div className="border-t border-border">
-        <div className="container-page flex flex-col gap-2 py-5 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-border border-t">
+        <div className="container-page text-ink-muted flex flex-col gap-2 py-5 text-xs sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {siteConfig.legalName}. {tFooter('rights')}
           </p>

@@ -7,6 +7,7 @@ import { inter, manrope } from '@/lib/fonts';
 import { SiteHeader } from '@/components/layout/site-header';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { MobileNav } from '@/components/layout/mobile-nav';
+import { TooltipProvider } from '@/components/ui/tooltip';
 import '../globals.css';
 
 export function generateStaticParams() {
@@ -55,22 +56,24 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
       className={`${inter.variable} ${manrope.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-dvh bg-bg text-ink antialiased">
+      <body className="bg-bg text-ink min-h-dvh antialiased">
         <NextIntlClientProvider>
-          <a
-            href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-button focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:shadow-raised"
-          >
-            {t('skipToContent')}
-          </a>
-          <div className="flex min-h-dvh flex-col">
-            <SiteHeader />
-            <main id="main" className="flex-1 pb-mobile-nav">
-              {children}
-            </main>
-            <SiteFooter />
-          </div>
-          <MobileNav />
+          <TooltipProvider delayDuration={200}>
+            <a
+              href="#main"
+              className="focus:rounded-button focus:bg-surface focus:shadow-raised sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:text-sm"
+            >
+              {t('skipToContent')}
+            </a>
+            <div className="flex min-h-dvh flex-col">
+              <SiteHeader />
+              <main id="main" className="pb-mobile-nav flex-1">
+                {children}
+              </main>
+              <SiteFooter />
+            </div>
+            <MobileNav />
+          </TooltipProvider>
         </NextIntlClientProvider>
       </body>
     </html>

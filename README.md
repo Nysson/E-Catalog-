@@ -6,17 +6,17 @@ koʻrsin, kerakli miqdorni hisoblasin va aniq artikul (SKU) bilan kelsin yoki ar
 
 ## Texnologiyalar
 
-| Qatlam | Yechim |
-| --- | --- |
-| Framework | Next.js 15 (App Router, Server Components) |
-| Til | TypeScript (`strict`, `noUncheckedIndexedAccess`) |
-| Styling | Tailwind CSS v4 + CSS oʻzgaruvchilaridagi dizayn tokenlari |
-| Koʻp tillilik | next-intl — `/uz`, `/ru`, `/en` |
-| Baza / Auth / Storage | Supabase (PostgreSQL + RLS) |
-| Qidiruv | PostgreSQL FTS (`tsvector` + `pg_trgm`) |
-| Validatsiya | Zod (server tarafda ham) |
-| Test | Vitest (unit) + Playwright (e2e) |
-| Deploy | Vercel + Supabase Cloud |
+| Qatlam                | Yechim                                                     |
+| --------------------- | ---------------------------------------------------------- |
+| Framework             | Next.js 15 (App Router, Server Components)                 |
+| Til                   | TypeScript (`strict`, `noUncheckedIndexedAccess`)          |
+| Styling               | Tailwind CSS v4 + CSS oʻzgaruvchilaridagi dizayn tokenlari |
+| Koʻp tillilik         | next-intl — `/uz`, `/ru`, `/en`                            |
+| Baza / Auth / Storage | Supabase (PostgreSQL + RLS)                                |
+| Qidiruv               | PostgreSQL FTS (`tsvector` + `pg_trgm`)                    |
+| Validatsiya           | Zod (server tarafda ham)                                   |
+| Test                  | Vitest (unit) + Playwright (e2e)                           |
+| Deploy                | Vercel + Supabase Cloud                                    |
 
 Qabul qilingan qarorlar va sabablari — [`DECISIONS.md`](./DECISIONS.md).
 

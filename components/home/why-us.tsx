@@ -19,11 +19,11 @@ export async function WhyUs() {
         {items.map(({ key, Icon }) => (
           <li
             key={key}
-            className="rounded-card border border-border bg-surface p-6 shadow-subtle"
+            className="rounded-card border-border bg-surface shadow-subtle border p-6"
           >
-            <Icon aria-hidden className="size-6 text-accent" strokeWidth={1.75} />
+            <Icon aria-hidden className="text-accent size-6" strokeWidth={1.75} />
             <h3 className="mt-4 text-base font-semibold">{t(`${key}.title`)}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink-muted">{t(`${key}.text`)}</p>
+            <p className="text-ink-muted mt-2 text-sm leading-relaxed">{t(`${key}.text`)}</p>
           </li>
         ))}
       </ul>
