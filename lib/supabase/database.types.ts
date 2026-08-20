@@ -701,6 +701,22 @@ export type Database = {
         };
         Returns: string;
       };
+      import_products: {
+        Args: {
+          p_rows: Json;
+          p_file_name: string;
+          p_errors?: Json;
+        };
+        Returns: Json;
+      };
+      import_stock: {
+        Args: {
+          p_rows: Json;
+          p_file_name: string;
+          p_errors?: Json;
+        };
+        Returns: Json;
+      };
       increment_product_view: {
         Args: {
           p_slug: string;
@@ -744,6 +760,12 @@ export type Database = {
           p_slug: string;
         };
         Returns: string;
+      };
+      rollback_import: {
+        Args: {
+          p_log_id: string;
+        };
+        Returns: Json;
       };
       room_terms: {
         Args: {

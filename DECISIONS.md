@@ -263,3 +263,44 @@ qayta tiklanadi.
 **Sabab.** Mijoz hisobni sotuvchiga yoki ustaga yuborishi kerak. Havola oʻzi hisobni
 saqlagani uchun hech qanday baza yozuvi, sessiya yoki qisqartirilgan havola xizmati
 kerak emas. Ulashilgan havolani ochgan odam aynan oʻsha hisobni koʻradi.
+
+---
+
+## 21. Admin panel — faqat oʻzbek tilida
+
+**Qaror.** Ommaviy sayt uch tilda, boshqaruv paneli esa bitta tilda. Matnlar
+`lib/admin/strings.ts` da — bitta obyektda, tarjima kerak boʻlsa shu fayl koʻchiriladi.
+
+**Sabab.** Admin panelni 1–2 kishi ishlatadi. Uch tilga tarjima qilish ish hajmini
+uch baravar oshiradi va har bir yangi tugma uchun uchta matn yozishni talab qiladi —
+bu esa panelning rivojlanishini sekinlashtiradi. Ommaviy sayt boshqa masala: u yerda
+til tanlovi biznes talabi.
+
+---
+
+## 22. Excel: `exceljs`, `xlsx` (SheetJS) emas
+
+**Qaror.** `exceljs@4.4.0`.
+
+**Sabab.** SheetJS npm registrida 0.18.5 da toʻxtab qolgan (loyiha oʻz CDN'iga
+koʻchgan) va oʻsha versiyada ochiq zaifliklar bor — prototype pollution (CVE-2023-30533)
+va ReDoS (CVE-2024-22363). Import faylini admin yuklaydi, ammo baribir tashqi fayl
+parser'iga zaif kutubxona qoʻyish notoʻgʻri. `exceljs` faol qoʻllab-quvvatlanadi,
+oʻqish va yozishni ham beradi (namuna fayl va xatolar eksporti uchun kerak).
+
+---
+
+## 23. Import atomar: butun mantiq bitta SQL funksiyasida
+
+**Qaror.** `import_products` / `import_stock` — plpgsql funksiyalari; ilova faqat
+tekshirilgan qatorlarni jsonb sifatida uzatadi.
+
+**Sabab.** Supabase JS klientida tranzaksiya yoʻq. 500 qatorni bitta-bitta yozishda
+tarmoq uzilsa, katalog yarim yangilangan holatda qoladi — narxlarning bir qismi eski,
+bir qismi yangi. Funksiya ichida esa PostgreSQL tranzaksiyasi avtomatik: yoki hammasi,
+yoki hech nima. Import oldidagi holat `import_logs.snapshot` ga yoziladi va bitta
+tugma bilan qaytariladi.
+
+**Tekshirildi.** Lokal PostgreSQL + PostgREST muhitida brauzer orqali: 3 qatorli fayl
+(1 yangi, 1 yangilash, 1 xato) yuklandi, oldindan koʻrish toʻgʻri sonlarni koʻrsatdi,
+yozildi va qaytarildi — mahsulot oʻchdi, oʻzgartirilgan narx tiklandi.

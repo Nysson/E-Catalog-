@@ -25,6 +25,10 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     optimizePackageImports: ['lucide-react'],
+    serverActions: {
+      // Excel importda 500 tagacha qator server action orqali qaytariladi.
+      bodySizeLimit: '4mb',
+    },
   },
 };
 
