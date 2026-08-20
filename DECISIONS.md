@@ -403,3 +403,23 @@ ruxsat beradi. Testlar bir manzildan ishlagani uchun ketma-ket yuborishda
 chegaraga tushish — toʻgʻri xatti-harakat, xato emas. Shuning uchun oqim testi
 ikkala yakunni ham qabul qiladi, chegaraning oʻzi esa alohida test bilan
 tasdiqlanadi (toʻrtinchi urinish albatta rad etilishi kerak).
+
+---
+
+## 31. Vercel freymvorki `vercel.json` da qotirilgan, region `fra1`
+
+**Qaror.** Repo ildizida `vercel.json` bor va unda `"framework": "nextjs"`
+hamda `"regions": ["fra1"]` yozilgan.
+
+**Sabab.** Vercel loyihani import qilishda freymvorkni notoʻgʻri — `other` deb
+belgilashi mumkin. U holda build muvaffaqiyatli tugasa ham, Vercel oxirida
+statik natija kutib `public/` papkasini qidiradi va "No Output Directory named
+public" xatosi bilan toʻxtaydi. Next.js natijani `.next/` ga yozadi, shu sabab
+loyihada `public/` umuman yoʻq: favicon va `robots.txt` `app/icon.svg`,
+`app/robots.ts` orqali beriladi. `vercel.json` panel sozlamasidan ustun
+turadi — endi kim import qilsa ham preset toʻgʻri boʻladi.
+
+**Region haqida.** Standart region `iad1` (Vashington) — Toshkentdan ~250 ms
+RTT. `fra1` (Frankfurt) esa ~90 ms. Sahifalar server tarafda Supabase'dan
+maʼlumot oladi, shu sabab bu farq har bir dinamik sahifada bevosita seziladi.
+Supabase loyihasi ham Yevropa regionida tanlansa, ikkovi bir joyda boʻladi.

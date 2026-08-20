@@ -39,7 +39,7 @@ kelsin yoki ariza qoldirsin.
 | Test                  | Vitest (68 unit) + Playwright (47 e2e)                  |
 | Deploy                | Vercel + Supabase Cloud                                 |
 
-Har bir texnik qaror va uning sababi — [`DECISIONS.md`](./DECISIONS.md) da (29 ta yozuv).
+Har bir texnik qaror va uning sababi — [`DECISIONS.md`](./DECISIONS.md) da (31 ta yozuv).
 
 ---
 
@@ -113,10 +113,32 @@ shunday: himoyasiz ishlagandan koʻra ishlamagani xavfsizroq.
 
 ## Deploy (Vercel)
 
-1. Repositoriyani Vercel ga ulang.
-2. Environment Variables boʻlimiga `.env.local` dagi qiymatlarni koʻchiring
-   (`NEXT_PUBLIC_SITE_URL` — ommaviy domeningiz).
-3. Build buyrugʻi standart: `pnpm build`.
+1. Repositoriyani Vercel ga ulang (**Add New → Project → Import**).
+2. **Framework Preset** albatta `Next.js` boʻlsin. Vercel uni baʼzida `Other`
+   deb aniqlaydi — u holda build oʻtsa ham oxirida
+   `No Output Directory named "public" found` xatosi chiqadi. Repodagi
+   `vercel.json` buni oldini oladi, ammo loyiha undan oldin yaratilgan boʻlsa,
+   **Settings → Build & Deployment → Framework Preset** dan qoʻlda toʻgʻrilang
+   va qayta deploy qiling.
+3. Build va Output sozlamalari standart holicha qoladi: `pnpm build`, chiqish
+   papkasi `.next`. Loyihada `public/` papkasi yoʻq va kerak ham emas —
+   favicon `app/icon.svg`, `robots.txt` esa `app/robots.ts` orqali beriladi.
+4. **Environment Variables** boʻlimiga `.env.example` dagi barcha qiymatlarni
+   koʻchiring. Eng kami — saytning ishga tushishi uchun shu uchtasi shart:
+
+   | Oʻzgaruvchi                     | Izoh                                                   |
+   | ------------------------------- | ------------------------------------------------------ |
+   | `NEXT_PUBLIC_SITE_URL`          | Ommaviy domen, oxirida `/` siz (`https://stroydom.uz`) |
+   | `NEXT_PUBLIC_SUPABASE_URL`      | Supabase → Project Settings → API                      |
+   | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Oʻsha yerdan                                           |
+   | `SUPABASE_SERVICE_ROLE_KEY`     | Admin panel va Excel import uchun shart                |
+
+   Telegram va Yandex kalitlari boʻsh qolsa, sayt ishlaydi — faqat oʻsha
+   funksiyalar oʻchiq boʻladi.
+
+5. `NEXT_PUBLIC_SUPABASE_URL` ni qoʻshgandan **keyin** qayta deploy qiling:
+   `next.config.ts` rasm hostini shu qiymatdan build vaqtida oʻqiydi, shu sabab
+   keyin qoʻshilgan qiymat eski buildga taʼsir qilmaydi.
 
 Mahsulot va kolleksiya sahifalari ISR bilan ishlaydi (`revalidate: 3600`) —
 narx yoki qoldiq oʻzgarganda sahifa bir soat ichida yangilanadi.
