@@ -80,7 +80,7 @@ export function ProductCardView({ product, columns, priority = false }: Props) {
             {name}
           </h3>
           <p className="text-ink-muted text-xs">
-            {product.size} · {tSurface(product.surface as 'mat')}
+            {product.size.replace('x', '×')} · {tSurface(product.surface as 'mat')}
             {product.brand_name ? ` · ${product.brand_name}` : ''}
           </p>
 

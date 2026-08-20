@@ -385,3 +385,21 @@ subsetlar `latin` + `cyrillic`, sarlavha shrifti `preload: false`.
 **Sabab.** Alohida ogʻirliklar har biri uchun alohida fayl edi: bosh sahifada
 5 ta shrift fayli ~200 KB. Oʻzgaruvchan variantda 3 ta fayl ~90 KB. Oʻzbek
 lotinidagi `ʻ` va `ʼ` belgilari `latin` subsetida — `latin-ext` kerak emas.
+
+---
+
+## 30. E2E testlar prod build ustida, ikkita profilda
+
+**Qaror.** Playwright `pnpm build && pnpm start` ustida ishlaydi va har bir
+kritik oqim ikki profilda tekshiriladi: `Desktop Chrome` va `Pixel 7`.
+
+**Sabab.** Dev serverdagi birinchi soʻrovdagi kompilyatsiya kechikishi testlarni
+beqaror qiladi. Mobil profil esa shart: mijozlarning ~80% telefondan kiradi va
+filtr u yerda butunlay boshqa komponentda (pastdan chiqadigan oyna) ochiladi —
+desktopda oʻtgan test mobilda oʻtishini kafolatlamaydi.
+
+**Ariza testidagi nuans.** Bazadagi himoya bitta IP dan 5 daqiqada 3 ta arizaga
+ruxsat beradi. Testlar bir manzildan ishlagani uchun ketma-ket yuborishda
+chegaraga tushish — toʻgʻri xatti-harakat, xato emas. Shuning uchun oqim testi
+ikkala yakunni ham qabul qiladi, chegaraning oʻzi esa alohida test bilan
+tasdiqlanadi (toʻrtinchi urinish albatta rad etilishi kerak).

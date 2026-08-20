@@ -15,7 +15,10 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "telegram:set": "node scripts/telegram-webhook.mjs set",
-    "telegram:info": "node scripts/telegram-webhook.mjs info"
+    "telegram:info": "node scripts/telegram-webhook.mjs info",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:all": "vitest run && playwright test"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.1",
