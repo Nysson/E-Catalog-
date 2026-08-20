@@ -232,5 +232,124 @@
     "size": "Size",
     "perBox": "box",
     "boxContains": "{sqm} m² per box"
+  },
+  "productPage": {
+    "backToCatalog": "Back to catalogue",
+    "gallery": {
+      "zoom": "Zoom in",
+      "close": "Close",
+      "previous": "Previous image",
+      "next": "Next image",
+      "thumbnails": "Images"
+    },
+    "specs": {
+      "title": "Specifications",
+      "size": "Size",
+      "thickness": "Thickness",
+      "surface": "Surface",
+      "pattern": "Pattern",
+      "color": "Colour",
+      "category": "Category",
+      "rooms": "Recommended rooms",
+      "brand": "Brand",
+      "country": "Made in",
+      "collection": "Collection",
+      "pei": "PEI class",
+      "peiHint": "Abrasion resistance: 1 for light-traffic rooms, 5 for shopping centres. A home usually needs 3–4.",
+      "frost": "Frost resistant",
+      "frostHint": "Frost-resistant tiles absorb no water and will not crack in winter — essential for yards, terraces and facades.",
+      "rectified": "Rectified",
+      "rectifiedHint": "Edges are laser-trimmed, so joints can go down to 1.5 mm and the surface reads as one slab.",
+      "antislip": "Slip resistance",
+      "antislipHint": "R9–R13 rates grip on a slope. Bathrooms and outdoor areas want R10 or higher.",
+      "pcsPerBox": "Pieces per box",
+      "sqmPerBox": "Area per box",
+      "weight": "Box weight",
+      "sku": "SKU",
+      "yes": "Yes",
+      "no": "No",
+      "mm": "mm",
+      "kg": "kg",
+      "pcs": "pcs",
+      "cm": "cm"
+    },
+    "calculator": {
+      "title": "Work out how much you need",
+      "hint": "Enter the room size and see the box count and estimated cost right away.",
+      "length": "Length, m",
+      "width": "Width, m",
+      "area": "Net area",
+      "waste": "Waste allowance",
+      "wasteHint": "For cuts and breakage. Straight laying 5%, standard 10%, diagonal 15%.",
+      "boxes": "Boxes needed",
+      "needed": "With allowance",
+      "leftover": "Left over",
+      "weight": "Total weight",
+      "total": "Estimated cost",
+      "copy": "Copy the calculation",
+      "copied": "Copied",
+      "noBoxData": "Area per box is not set for this item — please ask in store.",
+      "fullCalculator": "Full calculator"
+    },
+    "collectionMatch": {
+      "title": "Matches this series",
+      "subtitle": "Floor, wall and decor from one collection share colour and format",
+      "all": "See the whole collection"
+    },
+    "similar": {
+      "title": "Similar products",
+      "subtitle": "Other options in the same size, colour or style"
+    },
+    "cta": {
+      "title": "Any questions?",
+      "subtitle": "Get in touch about stock, delivery or a discount.",
+      "call": "Call us",
+      "telegram": "Message on Telegram",
+      "request": "Request a call",
+      "route": "Directions to the store"
+    },
+    "notFound": "This product was not found"
+  },
+  "lead": {
+    "title": "Request a call",
+    "subtitle": "Leave your name and phone number — we call back within 15 minutes.",
+    "name": "Your name",
+    "namePlaceholder": "For example: Aziz",
+    "phone": "Phone",
+    "phonePlaceholder": "+998 90 123 45 67",
+    "message": "Comment",
+    "messagePlaceholder": "How many m², for which room…",
+    "submit": "Send",
+    "sending": "Sending…",
+    "success": "Request received",
+    "successText": "We will call you shortly. You can also visit the store with your request number.",
+    "errors": {
+      "name": "Enter your name (at least 2 letters)",
+      "phone": "Enter the full phone number",
+      "rate_limited": "Too many requests. Please try again in a few minutes.",
+      "invalid": "The data is invalid — check it and send again.",
+      "server": "The request was not sent. Please call us instead."
+    },
+    "consent": "By sending this form you agree that your details are used to handle the request.",
+    "productContext": "Product: {name}"
+  },
+  "collections": {
+    "title": "Collections",
+    "description": "Each collection pairs floor, wall and decor in one style, with matching colours and formats.",
+    "items": "{count} items",
+    "from": "from",
+    "palette": "Colours",
+    "empty": "No collections yet",
+    "viewAll": "All items",
+    "featured": "Featured"
+  },
+  "brands": {
+    "title": "Brands",
+    "description": "Factories from Spain, Italy, China and Uzbekistan — each brand with its own collections and price level.",
+    "products": "{count} products",
+    "collections": "{count} collections",
+    "empty": "No brands yet",
+    "allProducts": "Brand products",
+    "popular": "Popular items"
   }
 }

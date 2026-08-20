@@ -232,5 +232,124 @@
     "size": "Oʻlcham",
     "perBox": "quti",
     "boxContains": "Qutida {sqm} m²"
+  },
+  "productPage": {
+    "backToCatalog": "Katalogga qaytish",
+    "gallery": {
+      "zoom": "Kattalashtirish",
+      "close": "Yopish",
+      "previous": "Oldingi rasm",
+      "next": "Keyingi rasm",
+      "thumbnails": "Rasmlar"
+    },
+    "specs": {
+      "title": "Xarakteristikalar",
+      "size": "Oʻlcham",
+      "thickness": "Qalinligi",
+      "surface": "Sirt",
+      "pattern": "Naqsh",
+      "color": "Rang",
+      "category": "Kategoriya",
+      "rooms": "Tavsiya etiladigan xonalar",
+      "brand": "Brend",
+      "country": "Ishlab chiqarilgan",
+      "collection": "Kolleksiya",
+      "pei": "PEI klass",
+      "peiHint": "Yeyilishga chidamlilik: 1 — kam yuklamali xona, 5 — savdo markazi. Uy uchun odatda 3–4 yetarli.",
+      "frost": "Sovuqqa chidamli",
+      "frostHint": "Sovuqqa chidamli plitka suv shimmaydi va qish sovugʻida yorilmaydi — hovli, terrasa va fasad uchun shart.",
+      "rectified": "Rektifikatsiyalangan",
+      "rectifiedHint": "Qirralari lazerda tekislangan. Choklarni 1,5 mm gacha ingichka qilish mumkin — yuza yaxlit koʻrinadi.",
+      "antislip": "Sirpanmaslik sinfi",
+      "antislipHint": "R9–R13 — qiyalikda sirpanmaslik darajasi. Hammom va tashqi maydon uchun R10 dan yuqorisi tavsiya etiladi.",
+      "pcsPerBox": "Qutidagi dona",
+      "sqmPerBox": "Qutidagi maydon",
+      "weight": "Quti ogʻirligi",
+      "sku": "Artikul (kod)",
+      "yes": "Ha",
+      "no": "Yoʻq",
+      "mm": "mm",
+      "kg": "kg",
+      "pcs": "dona",
+      "cm": "sm"
+    },
+    "calculator": {
+      "title": "Qancha kerakligini hisoblang",
+      "hint": "Xona oʻlchamini kiriting — quti soni va taxminiy summani darhol koʻrasiz.",
+      "length": "Uzunligi, m",
+      "width": "Kengligi, m",
+      "area": "Toza maydon",
+      "waste": "Zaxira",
+      "wasteHint": "Kesim va ehtiyot uchun. Toʻgʻri yotqizishda 5%, standart holatda 10%, diagonal yotqizishda 15%.",
+      "boxes": "Kerakli quti",
+      "needed": "Zaxira bilan",
+      "leftover": "Ortib qoladi",
+      "weight": "Umumiy ogʻirlik",
+      "total": "Taxminiy summa",
+      "copy": "Hisobni nusxalash",
+      "copied": "Nusxalandi",
+      "noBoxData": "Bu pozitsiya uchun qutidagi m² koʻrsatilmagan — doʻkonga murojaat qiling.",
+      "fullCalculator": "Toʻliq kalkulyator"
+    },
+    "collectionMatch": {
+      "title": "Bu seriyaga mos keladi",
+      "subtitle": "Bir kolleksiyadagi pol, devor va dekor rang hamda oʻlcham boʻyicha mos keladi",
+      "all": "Butun kolleksiyani koʻrish"
+    },
+    "similar": {
+      "title": "Oʻxshash mahsulotlar",
+      "subtitle": "Bir xil oʻlcham, rang yoki uslubdagi boshqa variantlar"
+    },
+    "cta": {
+      "title": "Savolingiz bormi?",
+      "subtitle": "Qoldiq, yetkazib berish yoki chegirma boʻyicha aniq javob olish uchun bogʻlaning.",
+      "call": "Qoʻngʻiroq qilish",
+      "telegram": "Telegram orqali",
+      "request": "Ariza qoldirish",
+      "route": "Doʻkonga yoʻl"
+    },
+    "notFound": "Bunday mahsulot topilmadi"
+  },
+  "lead": {
+    "title": "Ariza qoldirish",
+    "subtitle": "Ismingiz va telefon raqamingizni qoldiring — 15 daqiqa ichida qoʻngʻiroq qilamiz.",
+    "name": "Ismingiz",
+    "namePlaceholder": "Masalan: Aziz",
+    "phone": "Telefon",
+    "phonePlaceholder": "+998 90 123 45 67",
+    "message": "Izoh",
+    "messagePlaceholder": "Qancha m² kerak, qaysi xonaga…",
+    "submit": "Yuborish",
+    "sending": "Yuborilmoqda…",
+    "success": "Arizangiz qabul qilindi",
+    "successText": "Tez orada qoʻngʻiroq qilamiz. Ariza raqami bilan doʻkonga ham kelishingiz mumkin.",
+    "errors": {
+      "name": "Ismni kiriting (kamida 2 harf)",
+      "phone": "Telefon raqamini toʻliq kiriting",
+      "rate_limited": "Juda koʻp ariza yuborildi. Bir necha daqiqadan soʻng qayta urinib koʻring.",
+      "invalid": "Maʼlumotlar notoʻgʻri — tekshirib qayta yuboring.",
+      "server": "Ariza yuborilmadi. Iltimos, telefon orqali bogʻlaning."
+    },
+    "consent": "Yuborish orqali siz maʼlumotlaringiz ariza koʻrib chiqilishi uchun ishlatilishiga rozilik bildirasiz.",
+    "productContext": "Mahsulot: {name}"
+  },
+  "collections": {
+    "title": "Kolleksiyalar",
+    "description": "Har bir kolleksiya — bir uslubdagi pol, devor va dekor. Rangi va oʻlchami bir-biriga mos keladi.",
+    "items": "{count} ta pozitsiya",
+    "from": "dan",
+    "palette": "Ranglar",
+    "empty": "Kolleksiyalar hali qoʻshilmagan",
+    "viewAll": "Barcha pozitsiyalar",
+    "featured": "Tanlangan"
+  },
+  "brands": {
+    "title": "Brendlar",
+    "description": "Ispaniya, Italiya, Xitoy va Oʻzbekiston zavodlari. Har bir brend boʻyicha alohida kolleksiyalar va narx darajasi.",
+    "products": "{count} ta mahsulot",
+    "collections": "{count} ta kolleksiya",
+    "empty": "Brendlar hali qoʻshilmagan",
+    "allProducts": "Brend mahsulotlari",
+    "popular": "Ommabop pozitsiyalar"
   }
 }

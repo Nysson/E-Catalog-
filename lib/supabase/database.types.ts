@@ -616,6 +616,28 @@ export type Database = {
       };
     };
     Functions: {
+      all_brand_slugs: {
+        Args: Record<PropertyKey, never>;
+        Returns: unknown;
+      };
+      all_collection_slugs: {
+        Args: Record<PropertyKey, never>;
+        Returns: unknown;
+      };
+      all_product_slugs: {
+        Args: Record<PropertyKey, never>;
+        Returns: unknown;
+      };
+      brand_detail: {
+        Args: {
+          p_slug: string;
+        };
+        Returns: Json;
+      };
+      brands_list: {
+        Args: Record<PropertyKey, never>;
+        Returns: Json;
+      };
       build_product_search_text: {
         Args: {
           p_name: Json;
@@ -663,11 +685,27 @@ export type Database = {
         };
         Returns: string;
       };
+      collection_detail: {
+        Args: {
+          p_slug: string;
+        };
+        Returns: Json;
+      };
+      collections_list: {
+        Args: Record<PropertyKey, never>;
+        Returns: Json;
+      };
       color_terms: {
         Args: {
           code: string;
         };
         Returns: string;
+      };
+      increment_product_view: {
+        Args: {
+          p_slug: string;
+        };
+        Returns: undefined;
       };
       is_admin: {
         Args: Record<PropertyKey, never>;
@@ -689,6 +727,24 @@ export type Database = {
         };
         Returns: string;
       };
+      product_card_json: {
+        Args: {
+          p_id: string;
+        };
+        Returns: Json;
+      };
+      product_detail: {
+        Args: {
+          p_slug: string;
+        };
+        Returns: Json;
+      };
+      product_id_by_slug: {
+        Args: {
+          p_slug: string;
+        };
+        Returns: string;
+      };
       room_terms: {
         Args: {
           code: string;
@@ -701,6 +757,21 @@ export type Database = {
           p_height: number;
         };
         Returns: string;
+      };
+      submit_lead: {
+        Args: {
+          p_name: string;
+          p_phone: string;
+          p_message?: string;
+          p_product_id?: string;
+          p_store_id?: string;
+          p_source?: Database['public']['Enums']['lead_source'];
+          p_locale?: string;
+          p_utm?: Json;
+          p_ip_hash?: string;
+          p_telegram_id?: number;
+        };
+        Returns: Json;
       };
       surface_terms: {
         Args: {
