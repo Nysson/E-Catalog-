@@ -31,7 +31,7 @@ export function StockByStore({ stock }: { stock: StoreStock[] }) {
           >
             <div className="min-w-0 flex-1">
               <p className="flex items-center gap-1.5 text-sm font-semibold">
-                <MapPin aria-hidden className="text-accent size-4 shrink-0" />
+                <MapPin aria-hidden className="text-accent-deep size-4 shrink-0" />
                 {pickLocalized(row.store_name, locale)}
               </p>
               <p className="text-ink-muted mt-0.5 truncate text-xs">
@@ -51,7 +51,7 @@ export function StockByStore({ stock }: { stock: StoreStock[] }) {
             {row.phone[0] ? (
               <a
                 href={telHref(row.phone[0])}
-                className="text-ink-muted hover:text-accent inline-flex min-h-9 items-center gap-1.5 text-sm transition-colors"
+                className="text-ink-muted hover:text-accent-deep inline-flex min-h-9 items-center gap-1.5 text-sm transition-colors"
               >
                 <Phone aria-hidden className="size-3.5" />
                 {row.phone[0]}

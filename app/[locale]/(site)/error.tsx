@@ -23,7 +23,7 @@ export default function LocaleError({
       <button
         type="button"
         onClick={reset}
-        className="rounded-button bg-accent hover:bg-accent-deep mt-8 inline-flex min-h-11 items-center px-6 text-sm font-semibold text-white transition-colors"
+        className="rounded-button bg-accent-strong hover:bg-accent-deep mt-8 inline-flex min-h-11 items-center px-6 text-sm font-semibold text-white transition-colors"
       >
         {t('retry')}
       </button>

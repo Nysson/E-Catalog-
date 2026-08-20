@@ -219,7 +219,7 @@ function ProductRow({
             href={`/uz${routes.product(row.slug)}`}
             target="_blank"
             aria-label={adminText.products.openOnSite}
-            className="text-ink-muted hover:text-accent transition-colors"
+            className="text-ink-muted hover:text-accent-deep transition-colors"
           >
             <ExternalLink aria-hidden className="size-4" />
           </Link>

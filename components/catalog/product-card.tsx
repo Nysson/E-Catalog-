@@ -1,8 +1,7 @@
-'use client';
-
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { SmartImage } from '@/components/ui/smart-image';
+import { withGeneratedSize } from '@/lib/images/tile-url';
 import { Badge } from '@/components/ui/badge';
 import { StockBadge } from './stock-badge';
 import { routes } from '@/lib/routes';
@@ -39,7 +38,7 @@ export function ProductCardView({ product, columns, priority = false }: Props) {
         <div className="rounded-card bg-surface-alt relative aspect-square overflow-hidden">
           {primary ? (
             <SmartImage
-              src={primary.url}
+              src={withGeneratedSize(primary.url, 640)}
               alt={alt}
               fill
               sizes={sizes}
@@ -56,13 +55,13 @@ export function ProductCardView({ product, columns, priority = false }: Props) {
           {/* Ikkinchi rasm — interyerdagi koʻrinish. Plitkani aynan shu sotadi. */}
           {hover ? (
             <SmartImage
-              src={hover.url}
+              src={withGeneratedSize(hover.url, 640)}
               alt=""
               aria-hidden
               fill
               sizes={sizes}
               loading="lazy"
-              className="scale-[1.02] object-cover opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100"
+              className="can-hover:block hidden scale-[1.02] object-cover opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100"
             />
           ) : null}
 
@@ -77,7 +76,7 @@ export function ProductCardView({ product, columns, priority = false }: Props) {
         </div>
 
         <div className="mt-3 space-y-1.5">
-          <h3 className="text-ink group-hover:text-accent line-clamp-2 text-sm leading-snug font-semibold">
+          <h3 className="text-ink group-hover:text-accent-deep line-clamp-2 text-sm leading-snug font-semibold">
             {name}
           </h3>
           <p className="text-ink-muted text-xs">
@@ -100,7 +99,9 @@ export function ProductCardView({ product, columns, priority = false }: Props) {
               ) : null}
             </p>
           ) : (
-            <p className="text-accent text-sm font-semibold">{tCommon('priceOnRequest')}</p>
+            <p className="text-accent-deep text-sm font-semibold">
+              {tCommon('priceOnRequest')}
+            </p>
           )}
         </div>
       </Link>

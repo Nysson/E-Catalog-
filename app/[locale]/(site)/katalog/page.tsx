@@ -3,10 +3,13 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PackageSearch, SearchX } from 'lucide-react';
 import { assertLocale } from '@/lib/i18n-guard';
 import { buildCatalogQuery, parseCatalogParams, type Density } from '@/lib/catalog/filters';
+import { locales } from '@/i18n/routing';
+import { routes } from '@/lib/routes';
 import { searchCatalog, totalPages } from '@/lib/catalog/queries';
-import { FilterPanel } from '@/components/catalog/filter-panel';
+import { FilterPanelLazy } from '@/components/catalog/filter-panel-lazy';
 import { FilterSheet } from '@/components/catalog/filter-sheet';
 import { ProductGrid } from '@/components/catalog/product-grid';
+import { ProductCardView } from '@/components/catalog/product-card';
 import { SortSelect } from '@/components/catalog/sort-select';
 import { DensityToggle } from '@/components/catalog/density-toggle';
 import { ActiveFilters } from '@/components/catalog/active-filters';
@@ -26,6 +29,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: t('title'),
     description: t('description'),
+    alternates: {
+      canonical: `/${locale}${routes.catalog}`,
+      languages: Object.fromEntries(locales.map((item) => [item, `/${item}${routes.catalog}`])),
+    },
   };
 }
 
@@ -56,7 +63,10 @@ export default async function CatalogPage({ params, searchParams }: Props) {
       <div className="lg:grid lg:grid-cols-[17rem_1fr] lg:gap-10">
         <aside className="hidden lg:block">
           <div className="sticky top-24 max-h-[calc(100svh-8rem)] overflow-y-auto pr-2 pb-8">
-            <FilterPanel params={filters} facets={result.facets} />
+            {/* Sarlavhalar ketma-ketligi uzilmasligi uchun: akkordeon
+                sarlavhalari h3, ular ustida h2 turishi kerak. */}
+            <h2 className="sr-only">{t('filters')}</h2>
+            <FilterPanelLazy params={filters} facets={result.facets} />
           </div>
         </aside>
 
@@ -87,12 +97,18 @@ export default async function CatalogPage({ params, searchParams }: Props) {
           ) : (
             <>
               <ProductGrid
-                items={result.items}
+                shown={result.items.length}
                 total={result.total}
                 columns={columns}
                 query={query}
                 page={page}
-              />
+              >
+                {result.items.map((product, index) => (
+                  <li key={product.id}>
+                    <ProductCardView product={product} columns={columns} priority={index < 4} />
+                  </li>
+                ))}
+              </ProductGrid>
               <Pagination params={filters} page={page} pages={pages} />
             </>
           )}

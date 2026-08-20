@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { CheckCircle2, Loader2, Search } from 'lucide-react';
 import { SmartImage } from '@/components/ui/smart-image';
+import { withGeneratedSize } from '@/lib/images/tile-url';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { StockBadge } from '@/components/catalog/stock-badge';
@@ -153,7 +154,7 @@ export function MiniApp({ initial }: { initial: ProductCard[] }) {
                   <div className="bg-surface-alt relative aspect-square">
                     {product.images[0] ? (
                       <SmartImage
-                        src={product.images[0].url}
+                        src={withGeneratedSize(product.images[0].url, 480)}
                         alt=""
                         aria-hidden
                         fill

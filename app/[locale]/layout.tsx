@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { htmlLang, routing } from '@/i18n/routing';
+import { htmlLang, locales, routing } from '@/i18n/routing';
+import { siteConfig } from '@/lib/site-config';
+import { ogImageUrl } from '@/lib/seo/og';
 import { assertLocale } from '@/lib/i18n-guard';
 import { inter, manrope } from '@/lib/fonts';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -32,6 +34,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: 'meta' });
 
   return {
+    metadataBase: new URL(siteConfig.url),
     title: {
       default: t('home.title'),
       template: `%s — ${t('siteName')}`,
@@ -39,6 +42,25 @@ export async function generateMetadata({
     description: t('home.description'),
     applicationName: t('siteName'),
     formatDetection: { telephone: true },
+    alternates: {
+      canonical: `/${locale}`,
+      languages: Object.fromEntries(locales.map((item) => [item, `/${item}`])),
+    },
+    openGraph: {
+      type: 'website',
+      siteName: t('siteName'),
+      title: t('home.title'),
+      description: t('home.description'),
+      locale,
+      images: [
+        {
+          url: ogImageUrl({ title: t('siteName'), subtitle: t('tagline'), pattern: 'marmar' }),
+          width: 1200,
+          height: 630,
+        },
+      ],
+    },
+    twitter: { card: 'summary_large_image' },
   };
 }
 

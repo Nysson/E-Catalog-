@@ -83,7 +83,7 @@ export function ProductCalculator({
       <div className="mb-4 flex items-start gap-3">
         <span
           aria-hidden
-          className="rounded-button bg-accent mt-0.5 inline-flex size-9 shrink-0 items-center justify-center text-white"
+          className="rounded-button bg-accent-strong mt-0.5 inline-flex size-9 shrink-0 items-center justify-center text-white"
         >
           <Ruler className="size-4" />
         </span>
@@ -137,7 +137,7 @@ export function ProductCalculator({
               className={cn(
                 'rounded-button min-h-10 flex-1 border text-sm font-semibold transition-colors',
                 waste === option
-                  ? 'border-accent bg-accent text-white'
+                  ? 'border-accent bg-accent-strong text-white'
                   : 'border-border bg-surface text-ink hover:border-border-strong',
               )}
             >
@@ -164,9 +164,7 @@ export function ProductCalculator({
               value={`${formatArea(result.leftoverSqm, locale)} ${tCommon('sqm')}`}
             />
           </>
-        ) : (
-          <p className="text-ink-muted text-xs">{t('noBoxData')}</p>
-        )}
+        ) : null}
         {result.totalWeightKg ? (
           <Row
             label={t('weight')}
@@ -181,6 +179,10 @@ export function ProductCalculator({
           />
         ) : null}
       </dl>
+
+      {result.boxes === 0 ? (
+        <p className="text-ink-muted mt-3 text-xs">{t('noBoxData')}</p>
+      ) : null}
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <CopyButton value={summary} label={t('copy')} className="bg-surface">

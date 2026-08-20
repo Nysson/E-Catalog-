@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ChevronRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { SmartImage } from '@/components/ui/smart-image';
+import { withGeneratedSize } from '@/lib/images/tile-url';
 import { ProductCardView } from '@/components/catalog/product-card';
 import { Button } from '@/components/ui/button';
 import { assertLocale } from '@/lib/i18n-guard';
@@ -72,7 +73,7 @@ export default async function BrandPage({ params }: Props) {
         aria-label="breadcrumb"
         className="text-ink-muted mb-6 flex items-center gap-1 text-xs"
       >
-        <Link href={routes.brands} className="hover:text-accent">
+        <Link href={routes.brands} className="hover:text-accent-deep">
           {t('title')}
         </Link>
         <ChevronRight aria-hidden className="size-3" />
@@ -81,7 +82,7 @@ export default async function BrandPage({ params }: Props) {
 
       <header className="max-w-3xl">
         <h1 className="text-3xl font-bold sm:text-4xl">{detail.brand.name}</h1>
-        <p className="text-accent mt-2 text-xs font-semibold tracking-[0.12em] uppercase">
+        <p className="text-accent-deep mt-2 text-xs font-semibold tracking-[0.12em] uppercase">
           {detail.brand.country}
         </p>
         <p className="text-ink-muted mt-4 text-base leading-relaxed">
@@ -104,7 +105,7 @@ export default async function BrandPage({ params }: Props) {
                   <div className="rounded-card bg-surface-alt relative aspect-4/3 overflow-hidden">
                     {collection.cover_image ? (
                       <SmartImage
-                        src={collection.cover_image}
+                        src={withGeneratedSize(collection.cover_image, 800)}
                         alt={pickLocalized(collection.name, locale)}
                         fill
                         sizes="(min-width: 1024px) 33vw, 50vw"
@@ -112,7 +113,7 @@ export default async function BrandPage({ params }: Props) {
                       />
                     ) : null}
                   </div>
-                  <h3 className="group-hover:text-accent mt-3 font-semibold">
+                  <h3 className="group-hover:text-accent-deep mt-3 font-semibold">
                     {pickLocalized(collection.name, locale)}
                   </h3>
                   <p className="text-ink-muted text-xs">

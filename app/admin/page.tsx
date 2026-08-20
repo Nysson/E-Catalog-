@@ -52,7 +52,7 @@ export default async function AdminDashboardPage() {
             <h2 className="text-sm font-semibold">{adminText.leads.title}</h2>
             <Link
               href="/admin/arizalar"
-              className="text-accent inline-flex items-center gap-1 text-xs font-semibold hover:underline"
+              className="text-accent-deep inline-flex items-center gap-1 text-xs font-semibold hover:underline"
             >
               {adminText.dashboard.openLeads}
               <ArrowRight aria-hidden className="size-3" />
@@ -93,7 +93,7 @@ export default async function AdminDashboardPage() {
                 <div className="min-w-0 flex-1">
                   <Link
                     href={`/uz${routes.product(product.slug)}`}
-                    className="hover:text-accent truncate text-sm font-medium"
+                    className="hover:text-accent-deep truncate text-sm font-medium"
                   >
                     {product.name}
                   </Link>
@@ -162,7 +162,7 @@ function StatCard({
         <span className="text-xs font-semibold tracking-[0.08em] uppercase">{label}</span>
       </div>
       <p
-        className={`mt-3 text-3xl font-extrabold tabular-nums ${tone === 'accent' ? 'text-accent' : ''}`}
+        className={`mt-3 text-3xl font-extrabold tabular-nums ${tone === 'accent' ? 'text-accent-deep' : ''}`}
       >
         {value}
       </p>

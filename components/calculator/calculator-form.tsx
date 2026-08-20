@@ -413,7 +413,7 @@ export function CalculatorForm({ initial, initialTile }: Props) {
         <div className="rounded-card border-border bg-surface border p-5 print:border-0 print:p-0">
           <h2 className="text-lg font-bold">{t('results')}</h2>
 
-          <dl className="mt-4 space-y-2.5 text-sm">
+          <dl className="border-border mt-4 space-y-2.5 border-b pb-3 text-sm">
             <Row
               label={t('floorArea')}
               value={`${formatArea(floorArea, locale)} ${tCommon('sqm')}`}
@@ -433,8 +433,6 @@ export function CalculatorForm({ initial, initialTile }: Props) {
               value={`${formatArea(result.areaWithWaste, locale)} ${tCommon('sqm')}`}
               strong
             />
-
-            <div className="border-border border-t pt-3" />
 
             {tile ? (
               <>
@@ -459,10 +457,13 @@ export function CalculatorForm({ initial, initialTile }: Props) {
                   <p className="text-ink-muted text-xs">{tCommon('priceOnRequest')}</p>
                 )}
               </>
-            ) : (
-              <p className="text-ink-muted text-xs">{t('noTile')}</p>
-            )}
+            ) : null}
           </dl>
+
+          {!tile ? <p className="text-ink-muted mt-3 text-xs">{t('noTile')}</p> : null}
+          {tile && result.totalPrice === null ? (
+            <p className="text-ink-muted mt-3 text-xs">{tCommon('priceOnRequest')}</p>
+          ) : null}
 
           <div className="mt-5 flex flex-wrap gap-2 print:hidden">
             <CopyButton value={summary} label={t('copy')} className="border-border border">

@@ -1,19 +1,29 @@
 import { Inter, Manrope } from 'next/font/google';
 
 /**
- * Ikkala shrift ham lotin + kirill subsetlarini oʻz ichiga oladi:
- * oʻzbek lotin (oʻ, gʻ, ʻ, ʼ) va rus kirill belgilari toʻgʻri koʻrsatilishi shart.
+ * Shriftlar oʻzgaruvchan (variable) koʻrinishda yuklanadi.
+ *
+ * Alohida ogʻirliklar (400/500/600) har biri uchun alohida fayl demak:
+ * ikki shrift × uch ogʻirlik × ikki subset = oltita soʻrov va ~200 KB.
+ * Oʻzgaruvchan variantda subset boshiga bitta fayl yetadi va u barcha
+ * ogʻirliklarni qamrab oladi — mobil internetda sezilarli farq.
+ *
+ * Subsetlar: `latin` (oʻzbek lotin belgilari — ʻ, ʼ — shu subsetda) va
+ * `cyrillic` (rus tili). `latin-ext` va `cyrillic-ext` bu loyihada ishlatilmaydi.
  */
 export const inter = Inter({
-  subsets: ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext'],
+  subsets: ['latin', 'cyrillic'],
   variable: '--font-inter',
   display: 'swap',
-  weight: ['400', '500', '600'],
+  preload: true,
+  fallback: ['system-ui', 'sans-serif'],
 });
 
 export const manrope = Manrope({
-  subsets: ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext'],
+  subsets: ['latin', 'cyrillic'],
   variable: '--font-manrope',
   display: 'swap',
-  weight: ['600', '700', '800'],
+  // Sarlavha shrifti — asosiy matndan keyin yuklansa ham boʻladi.
+  preload: false,
+  fallback: ['system-ui', 'sans-serif'],
 });

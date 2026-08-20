@@ -17,7 +17,7 @@ export function Slider({
       {...props}
     >
       <SliderPrimitive.Track className="bg-border relative h-1 w-full grow rounded-full">
-        <SliderPrimitive.Range className="bg-accent absolute h-full rounded-full" />
+        <SliderPrimitive.Range className="bg-accent-strong absolute h-full rounded-full" />
       </SliderPrimitive.Track>
       {Array.from({ length: thumbCount }).map((_, index) => (
         <SliderPrimitive.Thumb

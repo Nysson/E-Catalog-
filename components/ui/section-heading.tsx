@@ -20,7 +20,7 @@ export function SectionHeading({ title, subtitle, action, className }: Props) {
       {action ? (
         <Link
           href={action.href}
-          className="text-accent text-sm font-semibold underline-offset-4 hover:underline"
+          className="text-accent-deep text-sm font-semibold underline-offset-4 hover:underline"
         >
           {action.label}
         </Link>

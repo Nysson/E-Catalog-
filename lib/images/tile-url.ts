@@ -36,3 +36,29 @@ export function tileImageUrl(params: TileImageParams): string {
 export function isGeneratedImage(url: string): boolean {
   return url.startsWith('/api/tile-image');
 }
+
+/**
+ * Generatsiya qilinadigan rasm oʻlchamini koʻrsatiladigan hajmga moslaydi.
+ *
+ * Bazadagi havolalar toʻliq oʻlchamda (masalan 1200×2400) saqlanadi — ular
+ * mahsulot sahifasidagi katta galereya uchun. Katalog kartochkasida esa rasm
+ * ~180 px joy egallaydi va shuncha katta SVG ni rasterizatsiya qilish sekin
+ * protsessorda LCP ni sezilarli choʻzadi. Bu funksiya nisbatni saqlagan holda
+ * kerakli kenglikni qoʻyadi; tashqi (Storage) havolalar oʻzgarishsiz qoladi.
+ */
+export function withGeneratedSize(url: string, maxWidth: number): string {
+  if (!isGeneratedImage(url)) return url;
+
+  const [path, query = ''] = url.split('?');
+  const search = new URLSearchParams(query);
+  const width = Number(search.get('w') ?? 0);
+  const height = Number(search.get('h') ?? 0);
+
+  if (!Number.isFinite(width) || width <= maxWidth) return url;
+
+  const ratio = height > 0 ? height / width : 1;
+  search.set('w', String(maxWidth));
+  search.set('h', String(Math.max(64, Math.round(maxWidth * ratio))));
+
+  return `${path}?${search.toString()}`;
+}

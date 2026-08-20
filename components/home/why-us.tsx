@@ -21,7 +21,7 @@ export async function WhyUs() {
             key={key}
             className="rounded-card border-border bg-surface shadow-subtle border p-6"
           >
-            <Icon aria-hidden className="text-accent size-6" strokeWidth={1.75} />
+            <Icon aria-hidden className="text-accent-deep size-6" strokeWidth={1.75} />
             <h3 className="mt-4 text-base font-semibold">{t(`${key}.title`)}</h3>
             <p className="text-ink-muted mt-2 text-sm leading-relaxed">{t(`${key}.text`)}</p>
           </li>

@@ -68,9 +68,9 @@ export default async function ContactsPage({ params }: Props) {
                 <li key={phone}>
                   <a
                     href={telHref(phone)}
-                    className="hover:text-accent inline-flex min-h-11 items-center gap-2.5 text-lg font-semibold transition-colors"
+                    className="hover:text-accent-deep inline-flex min-h-11 items-center gap-2.5 text-lg font-semibold transition-colors"
                   >
-                    <Phone aria-hidden className="text-accent size-4" />
+                    <Phone aria-hidden className="text-accent-deep size-4" />
                     {phone}
                   </a>
                 </li>
@@ -82,9 +82,9 @@ export default async function ContactsPage({ params }: Props) {
             </h2>
             <a
               href={`mailto:${siteConfig.email}`}
-              className="hover:text-accent mt-3 inline-flex min-h-11 items-center gap-2.5 text-base font-medium transition-colors"
+              className="hover:text-accent-deep mt-3 inline-flex min-h-11 items-center gap-2.5 text-base font-medium transition-colors"
             >
-              <Mail aria-hidden className="text-accent size-4" />
+              <Mail aria-hidden className="text-accent-deep size-4" />
               {siteConfig.email}
             </a>
 
@@ -120,7 +120,10 @@ export default async function ContactsPage({ params }: Props) {
                     >
                       <h3 className="font-semibold">{pickLocalized(store.name, locale)}</h3>
                       <p className="text-ink-muted mt-2 flex items-start gap-2 text-sm">
-                        <MapPin aria-hidden className="text-accent mt-0.5 size-4 shrink-0" />
+                        <MapPin
+                          aria-hidden
+                          className="text-accent-deep mt-0.5 size-4 shrink-0"
+                        />
                         {pickLocalized(store.address, locale)}
                       </p>
                       <p className="text-success mt-2 text-sm">
@@ -131,9 +134,9 @@ export default async function ContactsPage({ params }: Props) {
                       {store.phone[0] ? (
                         <a
                           href={telHref(store.phone[0])}
-                          className="hover:text-accent mt-3 inline-flex min-h-9 items-center gap-2 text-sm font-medium transition-colors"
+                          className="hover:text-accent-deep mt-3 inline-flex min-h-9 items-center gap-2 text-sm font-medium transition-colors"
                         >
-                          <Phone aria-hidden className="text-accent size-3.5" />
+                          <Phone aria-hidden className="text-accent-deep size-3.5" />
                           {store.phone[0]}
                         </a>
                       ) : null}

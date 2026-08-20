@@ -16,6 +16,17 @@ const supabaseHost = (() => {
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  /**
+   * Metadata barcha soʻrovlarda <head> ichida, oqimdan tashqari yuboriladi.
+   *
+   * Standart holatda Next metadata'ni oqim bilan joʻnatadi va u brauzerda
+   * gidratatsiyadan keyin <head> ga koʻchadi. JavaScript ishlatmaydigan
+   * kraulerlar va ijtimoiy tarmoq skraperlari uchun bu tavsif va OG rasmni
+   * yoʻqotish demak. Bu yerdagi qoʻshimcha kechikish juda kichik (metadata
+   * sahifaning oʻz soʻrovlaridan qoʻshimcha soʻrov talab qilmaydi), foydasi
+   * esa aniq: har bir bot toʻliq meta maʼlumotni oladi.
+   */
+  htmlLimitedBots: /.*/,
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [

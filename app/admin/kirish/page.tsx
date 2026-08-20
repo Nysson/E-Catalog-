@@ -13,13 +13,13 @@ export default function AdminLoginPage() {
             aria-hidden
             className="ring-border-strong grid size-9 grid-cols-2 gap-[2px] rounded-[3px] p-[2px] ring-1"
           >
-            <span className="bg-accent rounded-[1px]" />
-            <span className="bg-accent/35 rounded-[1px]" />
-            <span className="bg-accent/35 rounded-[1px]" />
-            <span className="bg-accent rounded-[1px]" />
+            <span className="bg-accent-strong rounded-[1px]" />
+            <span className="bg-accent-strong/35 rounded-[1px]" />
+            <span className="bg-accent-strong/35 rounded-[1px]" />
+            <span className="bg-accent-strong rounded-[1px]" />
           </span>
           <span className="font-display text-lg font-extrabold tracking-tight">
-            Stroy<span className="text-accent">Dom</span>
+            Stroy<span className="text-accent-deep">Dom</span>
           </span>
         </div>
 

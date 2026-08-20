@@ -65,7 +65,7 @@ function LeadCard({ lead }: { lead: AdminLeadRow }) {
           <p className="text-base font-semibold">{lead.name}</p>
           <a
             href={`tel:${lead.phone.replace(/[^\d+]/g, '')}`}
-            className="text-accent mt-0.5 inline-block text-sm hover:underline"
+            className="text-accent-deep mt-0.5 inline-block text-sm hover:underline"
           >
             {lead.phone}
           </a>

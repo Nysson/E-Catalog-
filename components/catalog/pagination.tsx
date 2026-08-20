@@ -52,7 +52,7 @@ export async function Pagination({
             className={cn(
               'rounded-button inline-flex size-10 items-center justify-center border text-sm font-semibold transition-colors',
               number === page
-                ? 'border-accent bg-accent text-white'
+                ? 'border-accent bg-accent-strong text-white'
                 : 'border-border hover:bg-surface-alt',
             )}
           >

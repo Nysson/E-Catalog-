@@ -10,7 +10,7 @@ export async function CalculatorCta() {
     <section className="container-page py-8">
       <div className="rounded-card border-border bg-accent-soft flex flex-col gap-6 border px-6 py-10 sm:px-10 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-xl">
-          <span className="rounded-button bg-accent mb-4 inline-flex size-11 items-center justify-center text-white">
+          <span className="rounded-button bg-accent-strong mb-4 inline-flex size-11 items-center justify-center text-white">
             <Ruler aria-hidden className="size-5" />
           </span>
           <h2 className="text-accent-deep text-2xl font-bold sm:text-3xl">{t('title')}</h2>
@@ -18,7 +18,7 @@ export async function CalculatorCta() {
         </div>
         <Link
           href={routes.calculator}
-          className="rounded-button bg-accent hover:bg-accent-deep inline-flex min-h-12 shrink-0 items-center gap-2 self-start px-6 text-sm font-semibold text-white transition-colors lg:self-auto"
+          className="rounded-button bg-accent-strong hover:bg-accent-deep inline-flex min-h-12 shrink-0 items-center gap-2 self-start px-6 text-sm font-semibold text-white transition-colors lg:self-auto"
         >
           {t('cta')}
           <ArrowRight aria-hidden className="size-4" />

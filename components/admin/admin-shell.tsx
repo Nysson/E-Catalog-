@@ -42,10 +42,10 @@ export function AdminShell({
             aria-hidden
             className="ring-border-strong grid size-7 grid-cols-2 gap-[2px] rounded-[3px] p-[2px] ring-1"
           >
-            <span className="bg-accent rounded-[1px]" />
-            <span className="bg-accent/35 rounded-[1px]" />
-            <span className="bg-accent/35 rounded-[1px]" />
-            <span className="bg-accent rounded-[1px]" />
+            <span className="bg-accent-strong rounded-[1px]" />
+            <span className="bg-accent-strong/35 rounded-[1px]" />
+            <span className="bg-accent-strong/35 rounded-[1px]" />
+            <span className="bg-accent-strong rounded-[1px]" />
           </span>
           <span className="font-display text-sm font-extrabold">Stroy Dom</span>
         </div>
@@ -72,7 +72,7 @@ export function AdminShell({
 
           <Link
             href="/uz"
-            className="text-ink-muted hover:text-accent mt-4 inline-flex items-center gap-1.5 text-xs transition-colors"
+            className="text-ink-muted hover:text-accent-deep mt-4 inline-flex items-center gap-1.5 text-xs transition-colors"
           >
             <ExternalLink aria-hidden className="size-3.5" />
             {adminText.nav.site}

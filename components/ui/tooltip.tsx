@@ -26,7 +26,7 @@ export function InfoTooltip({
           type="button"
           aria-label={label}
           className={cn(
-            'text-ink-muted hover:text-accent inline-flex size-5 items-center justify-center rounded-full transition-colors',
+            'text-ink-muted hover:text-accent-deep inline-flex size-5 items-center justify-center rounded-full transition-colors',
             className,
           )}
         >

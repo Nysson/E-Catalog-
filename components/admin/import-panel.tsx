@@ -299,7 +299,7 @@ function Stat({
     tone === 'success'
       ? 'text-success'
       : tone === 'accent'
-        ? 'text-accent'
+        ? 'text-accent-deep'
         : tone === 'danger'
           ? 'text-danger'
           : '';

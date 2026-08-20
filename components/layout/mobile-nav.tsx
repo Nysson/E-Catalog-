@@ -37,7 +37,7 @@ export function MobileNav() {
                 aria-current={isActive ? 'page' : undefined}
                 className={cn(
                   'flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] font-medium transition-colors',
-                  isActive ? 'text-accent' : 'text-ink-muted',
+                  isActive ? 'text-accent-deep' : 'text-ink-muted',
                 )}
               >
                 <Icon aria-hidden className="size-5" strokeWidth={1.75} />

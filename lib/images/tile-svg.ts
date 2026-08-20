@@ -51,15 +51,18 @@ const round = (value: number): number => Math.round(value * 100) / 100;
 export function renderTileSvg(options: TileImageOptions): string {
   const { pattern, color, accent, variant, seed, width, height } = options;
   const random = createRandom(`${seed}:${pattern}:${variant}`);
+  // Yirik rasmlarda donadorlik koʻzga tashlanmaydi, ammo rasterizatsiya
+  // vaqtini sezilarli oshiradi — shuning uchun faqat kichiklarida qoʻllanadi.
+  const withGrain = Math.max(width, height) <= 900;
 
   const body =
     variant === 'interyer'
-      ? renderInterior({ ...options, random })
-      : renderSurface({ ...options, random, inset: variant === 'studiya' });
+      ? renderInterior({ ...options, random, withGrain })
+      : renderSurface({ ...options, random, inset: variant === 'studiya', withGrain });
 
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img">`,
-    defs(color, accent, pattern, variant),
+    defs(color, accent, pattern, variant, withGrain),
     body,
     '</svg>',
   ].join('');
@@ -70,6 +73,7 @@ function defs(
   accent: string,
   pattern: TilePattern,
   variant: TileVariant,
+  withGrain: boolean,
 ): string {
   const grain = pattern === 'beton' || pattern === 'tosh' ? 0.9 : 0.45;
   return [
@@ -83,20 +87,32 @@ function defs(
     `<stop offset="0" stop-color="#ffffff" stop-opacity="${variant === 'interyer' ? 0.35 : 0.22}"/>`,
     '<stop offset="1" stop-color="#000000" stop-opacity="0.14"/>',
     '</radialGradient>',
-    '<filter id="grain" x="0" y="0" width="100%" height="100%">',
-    `<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7" result="n"/>`,
-    `<feColorMatrix in="n" type="saturate" values="0"/>`,
-    `<feComponentTransfer><feFuncA type="linear" slope="${grain}"/></feComponentTransfer>`,
-    '</filter>',
+    withGrain ? '<filter id="grain" x="0" y="0" width="100%" height="100%">' : '',
+    // `numOctaves` har bir qatlam uchun shovqinni qaytadan hisoblaydi —
+    // sekin protsessorda bu LCP ga bevosita taʼsir qiladi.
+    withGrain
+      ? `<feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="1" seed="7" result="n"/>`
+      : '',
+    withGrain ? `<feColorMatrix in="n" type="saturate" values="0"/>` : '',
+    withGrain
+      ? `<feComponentTransfer><feFuncA type="linear" slope="${grain}"/></feComponentTransfer>`
+      : '',
+    withGrain ? '</filter>' : '',
     `<linearGradient id="ac" x1="0" y1="0" x2="1" y2="1">`,
     `<stop offset="0" stop-color="${accent}" stop-opacity="0.85"/>`,
     `<stop offset="1" stop-color="${shade(accent, -0.2)}" stop-opacity="0.6"/>`,
     '</linearGradient>',
     '</defs>',
-  ].join('');
+  ]
+    .filter(Boolean)
+    .join('');
 }
 
-type SurfaceArgs = TileImageOptions & { random: () => number; inset?: boolean };
+type SurfaceArgs = TileImageOptions & {
+  random: () => number;
+  inset?: boolean;
+  withGrain?: boolean;
+};
 
 function renderSurface(args: SurfaceArgs): string {
   const { width, height, color, accent, pattern, random, inset } = args;
@@ -110,7 +126,9 @@ function renderSurface(args: SurfaceArgs): string {
     `<rect width="${w}" height="${h}" fill="url(#lg)"/>`,
     patternLayer(pattern, w, h, color, accent, random),
     `<rect width="${w}" height="${h}" fill="url(#light)"/>`,
-    `<rect width="${w}" height="${h}" filter="url(#grain)" opacity="0.07"/>`,
+    args.withGrain
+      ? `<rect width="${w}" height="${h}" filter="url(#grain)" opacity="0.07"/>`
+      : '',
     inset
       ? `<rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" fill="none" stroke="${shade(color, -0.25)}" stroke-opacity="0.5"/>`
       : '',
@@ -388,10 +406,12 @@ function renderInterior(args: SurfaceArgs): string {
   );
 
   // Yorugʻlik dogʻi va vinyetka.
-  parts.push(
-    `<rect width="${width}" height="${height}" fill="url(#light)" opacity="0.45"/>`,
-    `<rect width="${width}" height="${height}" filter="url(#grain)" opacity="0.05"/>`,
-  );
+  parts.push(`<rect width="${width}" height="${height}" fill="url(#light)" opacity="0.45"/>`);
+  if (args.withGrain) {
+    parts.push(
+      `<rect width="${width}" height="${height}" filter="url(#grain)" opacity="0.05"/>`,
+    );
+  }
 
   // Gorizontal ajratuvchi — devor va pol chegarasi.
   parts.push(

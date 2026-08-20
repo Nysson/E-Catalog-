@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { SmartImage } from '@/components/ui/smart-image';
+import { withGeneratedSize } from '@/lib/images/tile-url';
 import { assertLocale } from '@/lib/i18n-guard';
 import { getCollections } from '@/lib/catalog/collections';
 import { pickLocalized } from '@/lib/catalog/schema';
@@ -54,7 +55,7 @@ export default async function CollectionsPage({ params }: Props) {
                 <div className="rounded-card bg-surface-alt relative aspect-4/3 overflow-hidden">
                   {collection.cover_image ? (
                     <SmartImage
-                      src={collection.cover_image}
+                      src={withGeneratedSize(collection.cover_image, 800)}
                       alt={pickLocalized(collection.name, locale)}
                       fill
                       sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
@@ -65,7 +66,7 @@ export default async function CollectionsPage({ params }: Props) {
                 </div>
 
                 <div className="mt-4">
-                  <h2 className="group-hover:text-accent text-lg font-bold">
+                  <h2 className="group-hover:text-accent-deep text-lg font-bold">
                     {pickLocalized(collection.name, locale)}
                   </h2>
                   <p className="text-ink-muted mt-1 text-sm">

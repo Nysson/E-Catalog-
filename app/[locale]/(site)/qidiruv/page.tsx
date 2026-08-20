@@ -69,7 +69,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
           <SearchResults result={result} />
           <Link
             href={`${routes.catalog}?q=${encodeURIComponent(query)}`}
-            className="rounded-button bg-accent hover:bg-accent-deep mt-8 inline-flex min-h-11 items-center gap-2 px-5 text-sm font-semibold text-white transition-colors"
+            className="rounded-button bg-accent-strong hover:bg-accent-deep mt-8 inline-flex min-h-11 items-center gap-2 px-5 text-sm font-semibold text-white transition-colors"
           >
             {tCatalog('title')} · {result.total}
             <ArrowRight aria-hidden className="size-4" />
@@ -86,7 +86,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
               <li key={item}>
                 <Link
                   href={`${routes.search}?q=${encodeURIComponent(item)}`}
-                  className="border-border hover:border-accent hover:text-accent inline-flex min-h-9 items-center rounded-full border px-3.5 text-sm transition-colors"
+                  className="border-border hover:border-accent hover:text-accent-deep inline-flex min-h-9 items-center rounded-full border px-3.5 text-sm transition-colors"
                 >
                   {item}
                 </Link>
@@ -104,7 +104,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
               <li key={item}>
                 <Link
                   href={`${routes.search}?q=${encodeURIComponent(item)}`}
-                  className="border-border hover:border-accent hover:text-accent inline-flex min-h-9 items-center rounded-full border px-3.5 text-sm transition-colors"
+                  className="border-border hover:border-accent hover:text-accent-deep inline-flex min-h-9 items-center rounded-full border px-3.5 text-sm transition-colors"
                 >
                   {item}
                 </Link>

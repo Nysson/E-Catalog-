@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Loader2, Search, X } from 'lucide-react';
 import { SmartImage } from '@/components/ui/smart-image';
+import { withGeneratedSize } from '@/lib/images/tile-url';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { pickLocalized } from '@/lib/catalog/schema';
@@ -63,7 +64,7 @@ export function TilePicker({
         <div className="rounded-image bg-surface-alt relative size-16 shrink-0 overflow-hidden">
           {image ? (
             <SmartImage
-              src={image.url}
+              src={withGeneratedSize(image.url, 128)}
               alt=""
               aria-hidden
               fill
@@ -137,7 +138,7 @@ export function TilePicker({
                 <div className="rounded-image bg-surface-alt relative size-12 shrink-0 overflow-hidden">
                   {product.images[0] ? (
                     <SmartImage
-                      src={product.images[0].url}
+                      src={withGeneratedSize(product.images[0].url, 128)}
                       alt=""
                       aria-hidden
                       fill

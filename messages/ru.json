@@ -223,7 +223,8 @@
     "searchFor": "Результаты по запросу «{query}»",
     "notConfigured": "База каталога ещё не подключена",
     "notConfiguredHint": "Добавьте ключи Supabase в .env.local — после этого каталог наполнится.",
-    "activeCount": "Фильтров: {count}"
+    "activeCount": "Фильтров: {count}",
+    "matchingItems": "Подходящие позиции"
   },
   "product": {
     "new": "Новинка",

@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* Sichqoncha bor qurilmalar uchun variant: `can-hover:block`. */
+@custom-variant can-hover (@media (hover: hover) and (pointer: fine));
+
 /*
  * Dizayn tizimi — "Galereya, doʻkon emas".
  * Barcha ranglar CSS oʻzgaruvchilarida: dark mode faqat qiymatlarni almashtiradi.
@@ -13,11 +16,18 @@
   --border: #e8e6e1;
   --border-strong: #d6d2ca;
   --accent: #b8763e;
+  /* Oq matnli tugmalar uchun: #b8763e ustida oq matn 3.68:1 beradi —
+     WCAG AA (4.5:1) dan past. Bu tus 5.17:1 beradi va brend rangini saqlaydi. */
+  --accent-strong: #a05c2c;
   --accent-deep: #8a5528;
   --accent-soft: #f6ece3;
   --success: #2e7d5b;
   --warn: #c9812a;
   --danger: #b4413a;
+  /* Rangli fon ustidagi kichik matn uchun qoraytirilgan variantlar. */
+  --success-ink: #256549;
+  --warn-ink: #8f5b1b;
+  --danger-ink: #93332d;
   --overlay: rgb(26 26 26 / 0.45);
 }
 
@@ -30,11 +40,15 @@
   --border: #302d2a;
   --border-strong: #423e39;
   --accent: #d08c4e;
+  --accent-strong: #c07f45;
   --accent-deep: #b8763e;
   --accent-soft: #2a211a;
   --success: #4aa87f;
   --warn: #dda254;
   --danger: #d4655e;
+  --success-ink: #6fc79f;
+  --warn-ink: #e9bb7d;
+  --danger-ink: #e08b85;
   --overlay: rgb(0 0 0 / 0.6);
 }
 
@@ -47,11 +61,15 @@
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
   --color-accent-deep: var(--accent-deep);
   --color-accent-soft: var(--accent-soft);
   --color-success: var(--success);
+  --color-success-ink: var(--success-ink);
   --color-warn: var(--warn);
+  --color-warn-ink: var(--warn-ink);
   --color-danger: var(--danger);
+  --color-danger-ink: var(--danger-ink);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, sans-serif;

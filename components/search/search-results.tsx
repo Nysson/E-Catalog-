@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { SmartImage } from '@/components/ui/smart-image';
+import { withGeneratedSize } from '@/lib/images/tile-url';
 import { StockBadge } from '@/components/catalog/stock-badge';
 import { routes } from '@/lib/routes';
 import { pickLocalized } from '@/lib/catalog/schema';
@@ -40,7 +41,7 @@ export function SearchResults({
                   <div className="rounded-image bg-surface-alt relative size-12 shrink-0 overflow-hidden">
                     {product.image ? (
                       <SmartImage
-                        src={product.image}
+                        src={withGeneratedSize(product.image, 128)}
                         alt=""
                         aria-hidden
                         fill
@@ -68,7 +69,7 @@ export function SearchResults({
                         </span>
                       </p>
                     ) : (
-                      <p className="text-accent text-xs font-semibold">
+                      <p className="text-accent-deep text-xs font-semibold">
                         {tCommon('priceOnRequest')}
                       </p>
                     )}
@@ -93,7 +94,7 @@ export function SearchResults({
                 <Link
                   href={routes.collection(collection.slug)}
                   onClick={onNavigate}
-                  className="border-border hover:border-accent hover:text-accent inline-flex min-h-10 items-center gap-2 rounded-full border px-3.5 text-sm transition-colors"
+                  className="border-border hover:border-accent hover:text-accent-deep inline-flex min-h-10 items-center gap-2 rounded-full border px-3.5 text-sm transition-colors"
                 >
                   {pickLocalized(collection.name, locale)}
                   <span className="text-ink-muted text-xs">{collection.product_count}</span>
@@ -115,7 +116,7 @@ export function SearchResults({
                 <Link
                   href={routes.brand(brand.slug)}
                   onClick={onNavigate}
-                  className="border-border hover:border-accent hover:text-accent inline-flex min-h-10 items-center gap-2 rounded-full border px-3.5 text-sm transition-colors"
+                  className="border-border hover:border-accent hover:text-accent-deep inline-flex min-h-10 items-center gap-2 rounded-full border px-3.5 text-sm transition-colors"
                 >
                   {brand.name}
                   <span className="text-ink-muted text-xs">{brand.product_count}</span>

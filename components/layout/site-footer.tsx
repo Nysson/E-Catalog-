@@ -30,7 +30,7 @@ export async function SiteFooter() {
               <li key={item.key}>
                 <Link
                   href={item.href}
-                  className="text-ink hover:text-accent text-sm transition-colors"
+                  className="text-ink hover:text-accent-deep text-sm transition-colors"
                 >
                   {tNav(item.key)}
                 </Link>
@@ -46,7 +46,7 @@ export async function SiteFooter() {
           <ul className="space-y-2.5 text-sm">
             {siteConfig.phones.map((phone) => (
               <li key={phone}>
-                <a href={telHref(phone)} className="hover:text-accent transition-colors">
+                <a href={telHref(phone)} className="hover:text-accent-deep transition-colors">
                   {phone}
                 </a>
               </li>
@@ -54,7 +54,7 @@ export async function SiteFooter() {
             <li>
               <a
                 href={`mailto:${siteConfig.email}`}
-                className="hover:text-accent transition-colors"
+                className="hover:text-accent-deep transition-colors"
               >
                 {siteConfig.email}
               </a>
@@ -64,7 +64,7 @@ export async function SiteFooter() {
                 href={siteConfig.telegram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-accent transition-colors"
+                className="hover:text-accent-deep transition-colors"
               >
                 Telegram
               </a>
@@ -74,7 +74,7 @@ export async function SiteFooter() {
                 href={siteConfig.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-accent transition-colors"
+                className="hover:text-accent-deep transition-colors"
               >
                 Instagram
               </a>

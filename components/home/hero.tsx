@@ -42,7 +42,7 @@ export async function Hero() {
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Link
             href={routes.catalog}
-            className="rounded-button bg-accent hover:bg-accent-deep inline-flex min-h-11 items-center gap-2 px-5 text-sm font-semibold text-white transition-colors"
+            className="rounded-button bg-accent-strong hover:bg-accent-deep inline-flex min-h-11 items-center gap-2 px-5 text-sm font-semibold text-white transition-colors"
           >
             {t('searchCta')}
             <ArrowRight aria-hidden className="size-4" />

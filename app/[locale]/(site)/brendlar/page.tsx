@@ -50,7 +50,7 @@ export default async function BrandsPage({ params }: Props) {
                 className="rounded-card border-border bg-surface hover:border-accent flex h-full flex-col border p-5 transition-colors"
               >
                 <h2 className="text-lg font-bold">{brand.name}</h2>
-                <p className="text-accent mt-1 text-xs font-semibold tracking-[0.1em] uppercase">
+                <p className="text-accent-deep mt-1 text-xs font-semibold tracking-[0.1em] uppercase">
                   {brand.country}
                 </p>
                 <p className="text-ink-muted mt-3 line-clamp-3 flex-1 text-sm leading-relaxed">

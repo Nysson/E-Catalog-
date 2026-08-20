@@ -150,7 +150,7 @@ export function SearchOverlay({ variant = 'field', className }: Props) {
                 <button
                   type="button"
                   onClick={() => submit(query)}
-                  className="text-accent mt-5 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline"
+                  className="text-accent-deep mt-5 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline"
                 >
                   {t('results')} · {result.total}
                   <ArrowRight aria-hidden className="size-3.5" />
@@ -175,7 +175,7 @@ export function SearchOverlay({ variant = 'field', className }: Props) {
                     <button
                       type="button"
                       onClick={() => setQuery(item)}
-                      className="border-border text-ink hover:border-accent hover:text-accent inline-flex min-h-9 items-center rounded-full border px-3.5 text-sm transition-colors"
+                      className="border-border text-ink hover:border-accent hover:text-accent-deep inline-flex min-h-9 items-center rounded-full border px-3.5 text-sm transition-colors"
                     >
                       {item}
                     </button>

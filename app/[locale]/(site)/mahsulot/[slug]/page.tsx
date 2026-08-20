@@ -6,11 +6,12 @@ import { Link } from '@/i18n/navigation';
 import { assertLocale } from '@/lib/i18n-guard';
 import { getAllProductSlugs, getProductDetail, sortImages } from '@/lib/catalog/product';
 import { pickLocalized } from '@/lib/catalog/schema';
-import { formatPrice } from '@/lib/utils/format';
 import { routes } from '@/lib/routes';
 import { siteConfig, telHref } from '@/lib/site-config';
 import { locales, type Locale } from '@/i18n/routing';
 import { breadcrumbJsonLd, jsonLdScript, productJsonLd } from '@/lib/seo/json-ld';
+import { ogImageUrl } from '@/lib/seo/og';
+import { formatPrice } from '@/lib/utils/format';
 import { Gallery } from '@/components/product/gallery';
 import { SpecTable } from '@/components/product/spec-table';
 import { StockByStore } from '@/components/product/stock-by-store';
@@ -48,7 +49,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const name = pickLocalized(detail.product.name, locale);
   const description = pickLocalized(detail.product.description, locale).slice(0, 300);
-  const image = detail.images[0]?.url;
+
+  // Ijtimoiy tarmoq rasmi mahsulotning oʻz rangi va naqshi bilan chiziladi.
+  const ogImage = ogImageUrl({
+    title: name,
+    subtitle: [detail.product.sku, detail.brand?.name].filter(Boolean).join(' · '),
+    price:
+      detail.product.price_per_sqm !== null
+        ? `${formatPrice(detail.product.price_per_sqm, locale)} soʻm/m²`
+        : undefined,
+    pattern: detail.product.pattern,
+    color: detail.product.color_hex,
+  });
 
   return {
     title: name,
@@ -64,7 +76,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       type: 'website',
       locale,
-      images: image ? [{ url: image }] : undefined,
+      images: [{ url: ogImage, width: 1200, height: 630 }],
     },
   };
 }
@@ -118,13 +130,13 @@ export default async function ProductPage({ params }: Props) {
         aria-label="breadcrumb"
         className="text-ink-muted mb-6 flex flex-wrap items-center gap-1 text-xs"
       >
-        <Link href={routes.catalog} className="hover:text-accent">
+        <Link href={routes.catalog} className="hover:text-accent-deep">
           {tCatalog('title')}
         </Link>
         {collection ? (
           <>
             <ChevronRight aria-hidden className="size-3" />
-            <Link href={routes.collection(collection.slug)} className="hover:text-accent">
+            <Link href={routes.collection(collection.slug)} className="hover:text-accent-deep">
               {pickLocalized(collection.name, locale)}
             </Link>
           </>
@@ -144,7 +156,7 @@ export default async function ProductPage({ params }: Props) {
               {brand ? (
                 <Link
                   href={routes.brand(brand.slug)}
-                  className="text-ink-muted hover:text-accent text-xs font-semibold tracking-[0.1em] uppercase"
+                  className="text-ink-muted hover:text-accent-deep text-xs font-semibold tracking-[0.1em] uppercase"
                 >
                   {brand.name}
                 </Link>
@@ -156,7 +168,7 @@ export default async function ProductPage({ params }: Props) {
                   </span>
                   <Link
                     href={routes.collection(collection.slug)}
-                    className="text-ink-muted hover:text-accent text-xs font-semibold tracking-[0.1em] uppercase"
+                    className="text-ink-muted hover:text-accent-deep text-xs font-semibold tracking-[0.1em] uppercase"
                   >
                     {pickLocalized(collection.name, locale)}
                   </Link>
@@ -197,7 +209,9 @@ export default async function ProductPage({ params }: Props) {
               </div>
             ) : (
               <div>
-                <p className="text-accent text-xl font-bold">{tCommon('priceOnRequest')}</p>
+                <p className="text-accent-deep text-xl font-bold">
+                  {tCommon('priceOnRequest')}
+                </p>
                 <p className="text-ink-muted mt-1 text-sm">{t('cta.subtitle')}</p>
               </div>
             )}

@@ -329,3 +329,59 @@ xizmatni umuman koʻrsatmaydi (503). Sekret notoʻgʻri boʻlsa — 401.
 har kimga bot nomidan soxta xabar yuborish imkonini berardi. "Sozlanmagan
 boʻlsa ishlamaydi" — "sozlanmagan boʻlsa hammaga ochiq" dan xavfsizroq
 standart holat. Tekshirildi: sekretsiz va notoʻgʻri sekret bilan 401.
+
+---
+
+## 26. Metadata barcha soʻrovlarda bloklab yuboriladi (`htmlLimitedBots: /.*/`)
+
+**Qaror.** Next 15 standart holatda metadata'ni oqim bilan yuboradi va u brauzerda
+gidratatsiyadan keyin `<head>` ga koʻchadi. Biz uni barcha soʻrovlar uchun
+bloklovchi rejimga qaytardik.
+
+**Sabab.** Oqim rejimida `<meta name="description">` va `og:image` HTML ning
+`<body>` qismida keladi. JavaScript ishlatmaydigan kraulerlar va ijtimoiy tarmoq
+skraperlari (Telegram, Facebook) ularni umuman koʻrmaydi — havola ulashilganda
+tavsif va rasm chiqmaydi. Tekshirildi: oʻzgarishdan oldin Googlebot va oddiy
+brauzer uchun `head` da yoʻq edi, keyin — barchasi uchun bor. Qoʻshimcha kechikish
+sezilarsiz, chunki metadata sahifaning oʻz maʼlumotlaridan tashqari soʻrov qilmaydi.
+
+---
+
+## 27. Rasmlar koʻrsatiladigan hajmga moslanadi
+
+**Qaror.** `withGeneratedSize(url, maxWidth)` — bazadagi toʻliq oʻlchamli
+havolani (1200×2400) katalog kartochkasi uchun 640 px ga, qidiruv roʻyxati
+uchun 128 px ga qisqartiradi.
+
+**Sabab.** SVG vektor boʻlgani uchun fayl hajmi deyarli oʻzgarmaydi, ammo
+brauzer uni koʻrsatilgan oʻlchamda emas, `viewBox` boʻyicha rasterizatsiya
+qiladi. 2400 px balandlikdagi rasmni 180 px joyga chizish sekin protsessorda
+bekorga sarflangan vaqt.
+
+Shu bilan birga: donadorlik filtri (`feTurbulence`) faqat 900 px gacha boʻlgan
+rasmlarda qoʻllanadi va hover rasmi sensorli qurilmalarda umuman yuklanmaydi
+(`can-hover` varianti) — katalogda rasm soʻrovlari 24 tadan 12 taga tushdi.
+
+---
+
+## 28. Mahsulot kartochkasi — server komponenti, "Yana yuklash" server action orqali
+
+**Qaror.** `ProductCardView` dan `'use client'` olib tashlandi. Roʻyxat
+`ProductGrid` (mijoz) ga `children` sifatida uzatiladi; keyingi partiya esa
+`loadMoreProducts` server action'idan tayyor JSX koʻrinishida qaytadi.
+
+**Sabab.** 24 ta kartochka mijoz komponenti boʻlganda ularning hammasi
+gidratatsiya qilinardi. Endi sahifada faqat "Yana yuklash" tugmasi va filtrlar
+tirik kod. Kartochka mantigʻi bitta joyda qoladi — birinchi sahifa va keyingi
+partiyalar bir xil komponentdan render qilinadi.
+
+---
+
+## 29. Shriftlar — oʻzgaruvchan (variable), faqat `latin` va `cyrillic`
+
+**Qaror.** `Inter` va `Manrope` ogʻirliklar roʻyxatisiz (variable) yuklanadi,
+subsetlar `latin` + `cyrillic`, sarlavha shrifti `preload: false`.
+
+**Sabab.** Alohida ogʻirliklar har biri uchun alohida fayl edi: bosh sahifada
+5 ta shrift fayli ~200 KB. Oʻzgaruvchan variantda 3 ta fayl ~90 KB. Oʻzbek
+lotinidagi `ʻ` va `ʼ` belgilari `latin` subsetida — `latin-ext` kerak emas.

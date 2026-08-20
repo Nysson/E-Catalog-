@@ -51,7 +51,7 @@ export function MobileMenu() {
               href={telHref(phone)}
               className="flex items-center gap-2.5 text-sm font-semibold"
             >
-              <Phone aria-hidden className="text-accent size-4" />
+              <Phone aria-hidden className="text-accent-deep size-4" />
               {phone}
             </a>
           ))}

@@ -223,7 +223,8 @@
     "searchFor": "Results for “{query}”",
     "notConfigured": "The catalogue database is not connected yet",
     "notConfiguredHint": "Add your Supabase keys to .env.local and the catalogue will fill up.",
-    "activeCount": "{count} filters"
+    "activeCount": "{count} filters",
+    "matchingItems": "Matching items"
   },
   "product": {
     "new": "New",

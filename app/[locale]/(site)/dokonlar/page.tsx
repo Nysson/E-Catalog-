@@ -100,7 +100,7 @@ export default async function StoresPage({ params }: Props) {
                   <h2 className="text-xl font-bold">{pickLocalized(store.name, locale)}</h2>
 
                   <p className="text-ink-muted mt-3 flex items-start gap-2 text-sm">
-                    <MapPin aria-hidden className="text-accent mt-0.5 size-4 shrink-0" />
+                    <MapPin aria-hidden className="text-accent-deep mt-0.5 size-4 shrink-0" />
                     {pickLocalized(store.address, locale)}
                   </p>
 
@@ -115,9 +115,9 @@ export default async function StoresPage({ params }: Props) {
                       <li key={phone}>
                         <a
                           href={telHref(phone)}
-                          className="hover:text-accent inline-flex min-h-9 items-center gap-2 text-sm font-medium transition-colors"
+                          className="hover:text-accent-deep inline-flex min-h-9 items-center gap-2 text-sm font-medium transition-colors"
                         >
-                          <Phone aria-hidden className="text-accent size-4" />
+                          <Phone aria-hidden className="text-accent-deep size-4" />
                           {phone}
                         </a>
                       </li>

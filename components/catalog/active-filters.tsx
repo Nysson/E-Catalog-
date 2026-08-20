@@ -125,7 +125,7 @@ export function ActiveFilters({
         <button
           type="button"
           onClick={() => apply(clearAllFilters(params))}
-          className="text-accent min-h-9 px-2 text-sm font-semibold underline-offset-4 hover:underline"
+          className="text-accent-deep min-h-9 px-2 text-sm font-semibold underline-offset-4 hover:underline"
         >
           {t('clearAll')}
         </button>

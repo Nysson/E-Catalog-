@@ -223,7 +223,8 @@
     "searchFor": "“{query}” boʻyicha natijalar",
     "notConfigured": "Katalog bazasi hali ulanmagan",
     "notConfiguredHint": "Supabase kalitlarini .env.local ga qoʻshing — shundan soʻng katalog toʻladi.",
-    "activeCount": "{count} ta filtr"
+    "activeCount": "{count} ta filtr",
+    "matchingItems": "Mos keladigan pozitsiyalar"
   },
   "product": {
     "new": "Yangi",

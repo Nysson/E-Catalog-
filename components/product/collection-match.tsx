@@ -43,7 +43,7 @@ export function CollectionMatch({
         {collectionSlug ? (
           <Link
             href={routes.collection(collectionSlug)}
-            className="text-accent inline-flex items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline"
+            className="text-accent-deep inline-flex items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline"
           >
             {t('all')}
             <ArrowRight aria-hidden className="size-3.5" />

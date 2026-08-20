@@ -12,7 +12,7 @@ export function Checkbox({
     <CheckboxPrimitive.Root
       className={cn(
         'peer border-border-strong bg-surface flex size-5 shrink-0 items-center justify-center rounded-[4px] border transition-colors',
-        'data-[state=checked]:border-accent data-[state=checked]:bg-accent data-[state=checked]:text-white',
+        'data-[state=checked]:border-accent data-[state=checked]:bg-accent-strong data-[state=checked]:text-white',
         'disabled:cursor-not-allowed disabled:opacity-40',
         className,
       )}
