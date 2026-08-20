@@ -122,6 +122,55 @@ for (const row of columnRows) {
   byRelation.get(table).push(row);
 }
 
+const foreignKeyRows = query(`
+  select con.conname,
+         src.relname,
+         (select string_agg(a.attname, '|' order by u.ord)
+            from unnest(con.conkey) with ordinality u(attnum, ord)
+            join pg_attribute a on a.attrelid = con.conrelid and a.attnum = u.attnum),
+         tgt.relname,
+         (select string_agg(a.attname, '|' order by u.ord)
+            from unnest(con.confkey) with ordinality u(attnum, ord)
+            join pg_attribute a on a.attrelid = con.confrelid and a.attnum = u.attnum)
+  from pg_constraint con
+  join pg_class src on src.oid = con.conrelid
+  join pg_class tgt on tgt.oid = con.confrelid
+  join pg_namespace n on n.oid = src.relnamespace
+  where con.contype = 'f' and n.nspname = 'public'
+  order by src.relname, con.conname;
+`);
+
+const relationshipsByTable = new Map();
+for (const [name, table, columns, referenced, referencedColumns] of foreignKeyRows) {
+  if (!relationshipsByTable.has(table)) relationshipsByTable.set(table, []);
+  relationshipsByTable.get(table).push({
+    foreignKeyName: name,
+    columns: columns.split('|'),
+    referencedRelation: referenced,
+    referencedColumns: referencedColumns.split('|'),
+  });
+}
+
+function relationshipLines(table) {
+  const rels = relationshipsByTable.get(table) ?? [];
+  if (rels.length === 0) return ['        Relationships: [];'];
+
+  const out = ['        Relationships: ['];
+  for (const rel of rels) {
+    out.push('          {');
+    out.push(`            foreignKeyName: '${rel.foreignKeyName}';`);
+    out.push(`            columns: [${rel.columns.map((c) => `'${c}'`).join(', ')}];`);
+    out.push('            isOneToOne: false;');
+    out.push(`            referencedRelation: '${rel.referencedRelation}';`);
+    out.push(
+      `            referencedColumns: [${rel.referencedColumns.map((c) => `'${c}'`).join(', ')}];`,
+    );
+    out.push('          },');
+  }
+  out.push('        ];');
+  return out;
+}
+
 const functionRows = query(`
   select p.proname,
          pg_get_function_arguments(p.oid),
@@ -182,6 +231,7 @@ for (const kind of ['table', 'view']) {
       lines.push('        };');
     }
 
+    lines.push(...relationshipLines(name));
     lines.push('      };');
   }
   lines.push('    };');
@@ -194,8 +244,11 @@ for (const [name, args, result] of functionRows) {
     .map((part) => part.trim())
     .filter(Boolean)
     .map((part) => {
+      // `p_query text DEFAULT NULL::text` → nom, tip va "ixtiyoriymi" bayrogʻi.
       const [argName, ...rest] = part.split(/\s+/);
-      const raw = rest.join(' ') || 'text';
+      const declaration = rest.join(' ') || 'text';
+      const hasDefault = / DEFAULT /i.test(declaration);
+      const raw = declaration.split(/ DEFAULT /i)[0].trim();
       const isArray = raw.endsWith('[]');
       const udt = raw
         .replace(/\[\]$/, '')
@@ -204,7 +257,7 @@ for (const [name, args, result] of functionRows) {
       const base = enums.has(udt)
         ? `Database['public']['Enums']['${udt}']`
         : (SCALARS[udt] ?? mapSqlName(udt));
-      return `          ${argName}: ${base}${isArray ? '[]' : ''};`;
+      return `          ${argName}${hasDefault ? '?' : ''}: ${base}${isArray ? '[]' : ''};`;
     });
 
   lines.push(`      ${name}: {`);

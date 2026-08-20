@@ -49,6 +49,7 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
+        Relationships: [];
       };
       collections: {
         Row: {
@@ -96,6 +97,15 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
+        Relationships: [
+          {
+            foreignKeyName: 'collections_brand_id_fkey';
+            columns: ['brand_id'];
+            isOneToOne: false;
+            referencedRelation: 'brands';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       import_logs: {
         Row: {
@@ -137,6 +147,15 @@ export type Database = {
           rolled_back?: boolean;
           created_at?: string;
         };
+        Relationships: [
+          {
+            foreignKeyName: 'import_logs_imported_by_fkey';
+            columns: ['imported_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       leads: {
         Row: {
@@ -190,6 +209,22 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
+        Relationships: [
+          {
+            foreignKeyName: 'leads_product_id_fkey';
+            columns: ['product_id'];
+            isOneToOne: false;
+            referencedRelation: 'products';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'leads_store_id_fkey';
+            columns: ['store_id'];
+            isOneToOne: false;
+            referencedRelation: 'stores';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       product_images: {
         Row: {
@@ -228,6 +263,15 @@ export type Database = {
           sort_order?: number;
           created_at?: string;
         };
+        Relationships: [
+          {
+            foreignKeyName: 'product_images_product_id_fkey';
+            columns: ['product_id'];
+            isOneToOne: false;
+            referencedRelation: 'products';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       products: {
         Row: {
@@ -339,6 +383,22 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
+        Relationships: [
+          {
+            foreignKeyName: 'products_brand_id_fkey';
+            columns: ['brand_id'];
+            isOneToOne: false;
+            referencedRelation: 'brands';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'products_collection_id_fkey';
+            columns: ['collection_id'];
+            isOneToOne: false;
+            referencedRelation: 'collections';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       profiles: {
         Row: {
@@ -365,6 +425,15 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
+        Relationships: [
+          {
+            foreignKeyName: 'profiles_id_fkey';
+            columns: ['id'];
+            isOneToOne: false;
+            referencedRelation: 'users';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       stock: {
         Row: {
@@ -395,6 +464,22 @@ export type Database = {
           is_order_only?: boolean;
           updated_at?: string;
         };
+        Relationships: [
+          {
+            foreignKeyName: 'stock_product_id_fkey';
+            columns: ['product_id'];
+            isOneToOne: false;
+            referencedRelation: 'products';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'stock_store_id_fkey';
+            columns: ['store_id'];
+            isOneToOne: false;
+            referencedRelation: 'stores';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       stores: {
         Row: {
@@ -451,6 +536,7 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
+        Relationships: [];
       };
     };
     Views: {
@@ -466,6 +552,7 @@ export type Database = {
           blur_data: string | null;
           sort_order: number | null;
         };
+        Relationships: [];
       };
       product_stock_summary: {
         Row: {
@@ -473,6 +560,7 @@ export type Database = {
           total_qty_sqm: number | null;
           status: Database['public']['Enums']['stock_status'] | null;
         };
+        Relationships: [];
       };
       products_public: {
         Row: {
@@ -513,6 +601,7 @@ export type Database = {
           collection_slug: string | null;
           collection_name: Json | null;
         };
+        Relationships: [];
       };
       stock_public: {
         Row: {
@@ -523,6 +612,7 @@ export type Database = {
           qty_sqm: number | null;
           status: Database['public']['Enums']['stock_status'] | null;
         };
+        Relationships: [];
       };
     };
     Functions: {
@@ -541,6 +631,31 @@ export type Database = {
           p_collection: Json;
         };
         Returns: string;
+      };
+      catalog_search: {
+        Args: {
+          p_query?: string;
+          p_rooms?: string[];
+          p_categories?: string[];
+          p_sizes?: string[];
+          p_colors?: string[];
+          p_surfaces?: string[];
+          p_patterns?: string[];
+          p_brands?: string[];
+          p_countries?: string[];
+          p_collections?: string[];
+          p_price_min?: number;
+          p_price_max?: number;
+          p_frost?: boolean;
+          p_rectified?: boolean;
+          p_antislip?: boolean;
+          p_pei_min?: number;
+          p_in_stock?: boolean;
+          p_sort?: string;
+          p_limit?: number;
+          p_offset?: number;
+        };
+        Returns: Json;
       };
       category_terms: {
         Args: {
@@ -577,6 +692,13 @@ export type Database = {
       room_terms: {
         Args: {
           code: string;
+        };
+        Returns: string;
+      };
+      size_label: {
+        Args: {
+          p_width: number;
+          p_height: number;
         };
         Returns: string;
       };

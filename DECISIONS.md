@@ -183,3 +183,46 @@ ishlatiladi.
 Oddiy `similarity()` uzunlikka boʻlinib ketadi: "karara" uchun 0.03 chiqdi va saralash
 maʼnosini yoʻqotdi. `word_similarity()` esa hujjatning eng mos qismini oʻlchaydi va
 oʻsha soʻrov uchun 0.75 beradi. Lokal bazada oʻlchab tekshirildi.
+
+---
+
+## 15. Katalog: bitta RPC — mahsulotlar, jami soni va fasetlar
+
+**Qaror.** `public.catalog_search(...)` funksiyasi bitta chaqiruvda sahifalangan
+mahsulotlar roʻyxatini, jami sonini va har bir filtr varianti boʻyicha sonlarni
+(fasetlarni) qaytaradi.
+
+**Sabab.** Texnik shartda "har bir filtr varianti yonida nechta mahsulot borligi"
+talab qilingan. PostgREST orqali buni bajarish 10+ alohida COUNT soʻrovi demak edi.
+Funksiya ichida har bir qator uchun har bir oʻlchov boʻyicha moslik bayrogʻi
+hisoblanadi, faset esa "oʻz oʻlchovidan tashqari barcha filtrlar mos kelgan"
+qatorlar boʻyicha sanaladi — klassik faceted search semantikasi: tanlangan filtr
+oʻz roʻyxatidagi boshqa variantlarni yoʻqotmaydi.
+
+Funksiya `security definer` — anon roli `products` jadvaliga kira olmaydi, lekin
+funksiya narxni `price_visible` boʻyicha maskalab qaytaradi.
+
+---
+
+## 16. Sonlarni formatlashda `Intl.NumberFormat` ishlatilmaydi
+
+**Qaror.** `formatPrice`/`formatArea`/`formatDateTime` — loyihaning oʻz
+implementatsiyasi, aniq belgilangan ajratgichlar bilan.
+
+**Sabab.** Katalog sahifasida React #418 (gidratatsiya) xatosi chiqdi. Sababi:
+Node ning ICU maʼlumotlari `uz-UZ` uchun `114 500` (U+00A0), Chromium esa
+`114,500` beradi. Server va mijoz turli matn chiqargani uchun narx sahifa
+yuklangandan keyin "sakrab" oʻzgarardi. Oʻz formatterimiz ikkala muhitda ham
+bir xil natija beradi va uni test bilan qotirib qoʻydik.
+
+---
+
+## 17. "Yana yuklash" va raqamli sahifalash — ikkalasi ham
+
+**Qaror.** Mahsulot toʻri ostida "Yana yuklash" tugmasi (mijoz uchun) va raqamli
+sahifalash havolalari (qidiruv tizimlari uchun) birga turadi. Tugma
+`/api/katalog` marshrutidan keyingi partiyani olib, roʻyxatga qoʻshadi.
+
+**Sabab.** Cheksiz skroll SEO uchun yomon: robot ikkinchi sahifadagi mahsulotlarni
+umuman koʻrmaydi. Faqat raqamli sahifalash esa mobil foydalanuvchi uchun noqulay.
+Ikkalasi birga — mijoz uchun qulaylik, robot uchun toʻliq indeksatsiya.

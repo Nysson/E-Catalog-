@@ -135,5 +135,102 @@
     "products": "Products",
     "collections": "Collections",
     "brands": "Brands"
+  },
+  "category": {
+    "pol": "Floor",
+    "devor": "Wall",
+    "pol_devor": "Floor & wall",
+    "dekor": "Decor",
+    "bordyur": "Border",
+    "stupeni": "Step",
+    "kerakli_mahsulot": "Accessories"
+  },
+  "surface": {
+    "mat": "Matt",
+    "glyans": "Glossy",
+    "satin": "Satin",
+    "strukturali": "Structured",
+    "lappato": "Lappato",
+    "antislip": "Anti-slip"
+  },
+  "pattern": {
+    "marmar": "Marble",
+    "beton": "Concrete",
+    "yogoch": "Wood",
+    "gisht": "Brick",
+    "geometrik": "Geometric",
+    "tosh": "Stone",
+    "gazlama": "Fabric",
+    "bir_rangli": "Solid"
+  },
+  "color": {
+    "oq": "White",
+    "sut": "Milk",
+    "bej": "Beige",
+    "kulrang": "Grey",
+    "qora": "Black",
+    "jigarrang": "Brown",
+    "terrakota": "Terracotta",
+    "kok": "Blue",
+    "yashil": "Green"
+  },
+  "catalog": {
+    "title": "Catalogue",
+    "description": "Tile catalogue: filter by room, size, colour and brand. Every item shows price, stock and technical data.",
+    "found": "{count} products found",
+    "empty": "Nothing matches these filters",
+    "emptyHint": "Remove a few filters or clear them all and start again.",
+    "clearAll": "Clear all",
+    "filters": "Filters",
+    "apply": "Show",
+    "reset": "Reset",
+    "sort": "Sort",
+    "sortOptions": {
+      "ommabop": "Most popular",
+      "yangi": "Newest first",
+      "arzon": "Cheapest first",
+      "qimmat": "Most expensive first"
+    },
+    "density": "Columns",
+    "loadMore": "Load more",
+    "loading": "Loading…",
+    "page": "Page",
+    "prev": "Previous",
+    "next": "Next",
+    "pageOf": "{page} / {total}",
+    "groups": {
+      "room": "Room",
+      "category": "Category",
+      "size": "Size",
+      "color": "Colour",
+      "surface": "Surface",
+      "pattern": "Pattern",
+      "brand": "Brand",
+      "country": "Country of origin",
+      "collection": "Collection",
+      "price": "Price per m²",
+      "extra": "More"
+    },
+    "flags": {
+      "sovuq": "Frost resistant",
+      "rektifikat": "Rectified",
+      "antislip": "Anti-slip",
+      "mavjud": "In stock only",
+      "pei": "PEI class, minimum"
+    },
+    "priceFrom": "from",
+    "priceTo": "to",
+    "searchFor": "Results for “{query}”",
+    "notConfigured": "The catalogue database is not connected yet",
+    "notConfiguredHint": "Add your Supabase keys to .env.local and the catalogue will fill up.",
+    "activeCount": "{count} filters"
+  },
+  "product": {
+    "new": "New",
+    "sale": "Sale",
+    "sku": "SKU",
+    "size": "Size",
+    "perBox": "box",
+    "boxContains": "{sqm} m² per box"
   }
 }

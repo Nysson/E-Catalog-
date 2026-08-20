@@ -135,5 +135,102 @@
     "products": "Mahsulotlar",
     "collections": "Kolleksiyalar",
     "brands": "Brendlar"
+  },
+  "category": {
+    "pol": "Pol",
+    "devor": "Devor",
+    "pol_devor": "Pol va devor",
+    "dekor": "Dekor",
+    "bordyur": "Bordyur",
+    "stupeni": "Zinapoya",
+    "kerakli_mahsulot": "Kerakli mahsulot"
+  },
+  "surface": {
+    "mat": "Mat",
+    "glyans": "Glyans",
+    "satin": "Satin",
+    "strukturali": "Strukturali",
+    "lappato": "Lappato",
+    "antislip": "Antislip"
+  },
+  "pattern": {
+    "marmar": "Marmar",
+    "beton": "Beton",
+    "yogoch": "Yogʻoch",
+    "gisht": "Gʻisht",
+    "geometrik": "Geometrik",
+    "tosh": "Tosh",
+    "gazlama": "Gazlama",
+    "bir_rangli": "Bir rangli"
+  },
+  "color": {
+    "oq": "Oq",
+    "sut": "Sut rang",
+    "bej": "Bej",
+    "kulrang": "Kulrang",
+    "qora": "Qora",
+    "jigarrang": "Jigarrang",
+    "terrakota": "Terrakota",
+    "kok": "Koʻk",
+    "yashil": "Yashil"
+  },
+  "catalog": {
+    "title": "Katalog",
+    "description": "Plitka katalogi: xona, oʻlcham, rang va brend boʻyicha filtrlang. Har bir pozitsiyada narx, qoldiq va texnik xususiyatlar.",
+    "found": "{count} ta mahsulot topildi",
+    "empty": "Bu filtrlar boʻyicha hech narsa topilmadi",
+    "emptyHint": "Bir nechta filtrni olib tashlang yoki hammasini tozalab, qaytadan boshlang.",
+    "clearAll": "Hammasini tozalash",
+    "filters": "Filtrlar",
+    "apply": "Koʻrsatish",
+    "reset": "Tozalash",
+    "sort": "Saralash",
+    "sortOptions": {
+      "ommabop": "Ommaboplik",
+      "yangi": "Avval yangilari",
+      "arzon": "Avval arzoni",
+      "qimmat": "Avval qimmati"
+    },
+    "density": "Ustunlar soni",
+    "loadMore": "Yana yuklash",
+    "loading": "Yuklanmoqda…",
+    "page": "Sahifa",
+    "prev": "Oldingi",
+    "next": "Keyingi",
+    "pageOf": "{page} / {total}",
+    "groups": {
+      "room": "Xona turi",
+      "category": "Kategoriya",
+      "size": "Oʻlcham",
+      "color": "Rang",
+      "surface": "Sirt",
+      "pattern": "Naqsh",
+      "brand": "Brend",
+      "country": "Ishlab chiqaruvchi davlat",
+      "collection": "Kolleksiya",
+      "price": "Narx, m² uchun",
+      "extra": "Qoʻshimcha"
+    },
+    "flags": {
+      "sovuq": "Sovuqqa chidamli",
+      "rektifikat": "Rektifikatsiyalangan",
+      "antislip": "Antislip (sirpanmaydigan)",
+      "mavjud": "Faqat mavjudlari",
+      "pei": "PEI klass, kamida"
+    },
+    "priceFrom": "dan",
+    "priceTo": "gacha",
+    "searchFor": "“{query}” boʻyicha natijalar",
+    "notConfigured": "Katalog bazasi hali ulanmagan",
+    "notConfiguredHint": "Supabase kalitlarini .env.local ga qoʻshing — shundan soʻng katalog toʻladi.",
+    "activeCount": "{count} ta filtr"
+  },
+  "product": {
+    "new": "Yangi",
+    "sale": "Chegirma",
+    "sku": "Kod",
+    "size": "Oʻlcham",
+    "perBox": "quti",
+    "boxContains": "Qutida {sqm} m²"
   }
 }
