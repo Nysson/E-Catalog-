@@ -1,5 +1,5 @@
 -- ─────────────────────────────────────────────────────────────────────────────
--- Seed: 6 brend, 12 kolleksiya, 60 mahsulot, 2 doʻkon, qoldiqlar va rasmlar.
+-- Seed: 6 brend, 13 kolleksiya, 61 mahsulot, 2 doʻkon, qoldiqlar va rasmlar.
 -- Bu fayl `supabase db reset` da avtomatik ishga tushadi va qayta yuklashga
 -- chidamli: har safar mavjud katalog ma'lumotini tozalab, qaytadan yozadi.
 -- ─────────────────────────────────────────────────────────────────────────────
@@ -411,3 +411,42 @@ insert into public.stock (product_id, store_id, qty_sqm, low_threshold, is_order
   ((select id from public.products where sku = 'GM-860-GLY5'), (select id from public.stores where slug = 'chilonzor'), 0.0, 20, false),
   ((select id from public.products where sku = 'GM-860-GLY5'), (select id from public.stores where slug = 'sergeli'), 35.31, 20, false);
 
+
+-- ─────────────────────────────────────────────────────────────────────────────
+-- Haqiqiy mahsulot: Grigio Storm 60×120 devor (glyans)
+--
+-- Bu boʻlim — doʻkonga kelib tushgan haqiqiy plitkani katalogga qoʻshish
+-- namunasi. Keyingi mahsulotni qoʻshish uchun shu toʻrt blokni nusxalab,
+-- qiymatlarni almashtirish kifoya: kolleksiya → mahsulot → rasmlar → qoldiq.
+-- Ommaviy holda esa ayni shu ishni admin panelidagi Excel import bajaradi.
+-- ─────────────────────────────────────────────────────────────────────────────
+
+-- ── 1. Kolleksiya ───────────────────────────────────────────────────────────
+insert into public.collections (slug, name, description, brand_id, country, style, cover_image, is_featured, sort_order) values
+  ('grigio-storm', '{"uz": "Grigio Storm", "ru": "Гриджо Шторм", "en": "Grigio Storm"}', '{"uz": "Kulrang marmarning eng harakatchan naqshi: oq-kulrang fon boʻylab keng oqim tomirlari, ular orasida kumushrang yaltiroq zarralar. Yaltiroq sirt yorugʻlikni qaytaradi va kichik hammomni kengroq koʻrsatadi.", "ru": "Самый динамичный рисунок серого мрамора: широкие прожилки-потоки по бело-серому фону с серебристыми блёстками между ними. Глянцевая поверхность отражает свет и зрительно расширяет небольшую ванную.", "en": "The most dynamic of the grey marbles: broad flowing veins across a white-grey ground with silver glitter between them. The gloss reflects light and makes a small bathroom read wider."}', (select id from public.brands where slug = 'bellezza'), 'Xitoy', '{"marmar","zamonaviy"}', '/api/tile-image?p=marmar&c=D6D3CD&a=8E8A82&v=interyer&s=coll-grigio-storm&w=1600&h=1000&r=1.600', true, 13);
+
+-- ── 2. Mahsulot ─────────────────────────────────────────────────────────────
+-- Format 60×120 → nisbat 0.5 (rasm generatori va interyer sahnasi shunga tayanadi).
+-- `pei_class` boʻsh: PEI faqat pol plitkasiga beriladi, devor uchun oʻlchanmaydi.
+insert into public.products (
+  sku, slug, collection_id, brand_id, name, description, category, room_types,
+  width_cm, height_cm, thickness_mm, surface, color_group, color_hex, pattern,
+  pei_class, frost_resistant, rectified, antislip_class,
+  pcs_per_box, sqm_per_box, weight_per_box_kg,
+  price_per_sqm, price_per_box, old_price_per_sqm, price_visible, is_new, is_sale
+) values
+  ('GS-60120-GLY1', 'grigio-storm-60x120-glyans', (select id from public.collections where slug = 'grigio-storm'), (select id from public.brands where slug = 'bellezza'), '{"uz": "Grigio Storm 60×120 devor", "ru": "Гриджо Шторм 60×120 настенная", "en": "Grigio Storm 60×120 wall"}', '{"uz": "Kulrang marmarning eng harakatchan naqshi: oq-kulrang fon boʻylab keng oqim tomirlari, ular orasida kumushrang yaltiroq zarralar. Ushbu pozitsiya — 60×120 sm, glyans sirt, devor uchun. Rektifikatsiya qilingan chekka 2 mm chok bilan yotqizishga imkon beradi, shunda naqsh plitkadan plitkaga uzluksiz oʻtadi.", "ru": "Самый динамичный рисунок серого мрамора: широкие прожилки-потоки по бело-серому фону с серебристыми блёстками между ними. Эта позиция — 60×120 см, глянцевая поверхность, настенная. Ректифицированный край позволяет укладку со швом 2 мм, и рисунок переходит с плитки на плитку без разрыва.", "en": "The most dynamic of the grey marbles: broad flowing veins across a white-grey ground with silver glitter between them. This item is 60×120 cm, gloss finish, wall. The rectified edge allows a 2 mm joint, so the pattern runs from tile to tile without a break."}', 'devor'::public.product_category, '{"hammom","oshxona","zal"}', 60, 120, 9.0, 'glyans'::public.surface_type, '{"kulrang","oq"}', '#D6D3CD', 'marmar', null, false, true, null, 2, 1.44, 26.5, 189000, 272160, null, true, true, false);
+
+-- ── 3. Rasmlar ──────────────────────────────────────────────────────────────
+-- Zavod fotosuratlari yuklangach, bu uchta `url` Supabase Storage havolalariga
+-- almashtiriladi — jadval strukturasi oʻzgarmaydi.
+insert into public.product_images (product_id, url, alt, type, width, height, blur_data, sort_order) values
+  ((select id from public.products where sku = 'GS-60120-GLY1'), '/api/tile-image?p=marmar&c=D6D3CD&a=8E8A82&v=tekstura&s=grigio-storm-60x120-glyans&w=1200&h=2400&r=0.500', '{"uz": "Grigio Storm 60×120 devor — plitka teksturasi", "ru": "Гриджо Шторм 60×120 настенная — текстура плитки", "en": "Grigio Storm 60×120 wall — tile texture"}', 'tekstura'::public.image_type, 1200, 2400, 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPjxyZWN0IHdpZHRoPSI4IiBoZWlnaHQ9IjgiIGZpbGw9IiNENkQzQ0QiLz48L3N2Zz4=', 0),
+  ((select id from public.products where sku = 'GS-60120-GLY1'), '/api/tile-image?p=marmar&c=D6D3CD&a=8E8A82&v=interyer&s=grigio-storm-60x120-glyans&w=1600&h=1100&r=0.500', '{"uz": "Grigio Storm 60×120 devor interyerda", "ru": "Гриджо Шторм 60×120 настенная в интерьере", "en": "Grigio Storm 60×120 wall in a room"}', 'interyer'::public.image_type, 1600, 1100, 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPjxyZWN0IHdpZHRoPSI4IiBoZWlnaHQ9IjgiIGZpbGw9IiNENkQzQ0QiLz48L3N2Zz4=', 1),
+  ((select id from public.products where sku = 'GS-60120-GLY1'), '/api/tile-image?p=marmar&c=D6D3CD&a=8E8A82&v=studiya&s=grigio-storm-60x120-glyans&w=1200&h=1200&r=0.500', '{"uz": "Grigio Storm 60×120 devor — studiya rasmi", "ru": "Гриджо Шторм 60×120 настенная — студийное фото", "en": "Grigio Storm 60×120 wall — studio shot"}', 'studiya'::public.image_type, 1200, 1200, 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPjxyZWN0IHdpZHRoPSI4IiBoZWlnaHQ9IjgiIGZpbGw9IiNENkQzQ0QiLz48L3N2Zz4=', 2);
+
+-- ── 4. Qoldiq ───────────────────────────────────────────────────────────────
+-- Miqdorlar quti karraliga toʻgʻri keladi (1.44 m²): 67 va 30 quti.
+insert into public.stock (product_id, store_id, qty_sqm, low_threshold, is_order_only) values
+  ((select id from public.products where sku = 'GS-60120-GLY1'), (select id from public.stores where slug = 'chilonzor'), 96.48, 20, false),
+  ((select id from public.products where sku = 'GS-60120-GLY1'), (select id from public.stores where slug = 'sergeli'), 43.2, 20, false);
